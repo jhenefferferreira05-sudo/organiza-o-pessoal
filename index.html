@@ -1,0 +1,3312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Organização Pessoal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   ORGANIZAÇÃO PESSOAL — DESIGN SYSTEM
+   Minimalista, premium, respirável. Poppins + tons suaves.
+   ========================================================================== */
+
+:root {
+  /* Superfícies */
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --surface-2: #fbfbfe;
+  --border: #ececf3;
+  --border-strong: #e0e0ec;
+
+  /* Texto */
+  --text-1: #1f2233;
+  --text-2: #6b6f85;
+  --text-3: #a2a5b8;
+
+  /* Marca */
+  --accent: #7c6ff0;
+  --accent-soft: #efecff;
+  --accent-strong: #6353ea;
+
+  /* Estados */
+  --success: #35c48c;
+  --success-soft: #e6f9f1;
+  --warning: #f5a524;
+  --warning-soft: #fef3e0;
+  --danger: #f0466b;
+  --danger-soft: #fdeaf0;
+
+  /* Categorias */
+  --cat-treino: #ff8a5b;
+  --cat-trabalho: #4c8cff;
+  --cat-casa: #35c48c;
+  --cat-plantas: #4caf50;
+  --cat-saude: #f0466b;
+  --cat-igreja: #9c6ade;
+  --cat-familia: #f5a524;
+  --cat-compras: #24b3c4;
+  --cat-outros: #8a8fa3;
+
+  /* Prioridade */
+  --pri-alta: #f0466b;
+  --pri-media: #f5a524;
+  --pri-baixa: #35c48c;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(31, 34, 51, 0.04), 0 1px 1px rgba(31,34,51,0.03);
+  --shadow-md: 0 8px 24px rgba(31, 34, 51, 0.07);
+  --shadow-lg: 0 16px 40px rgba(31, 34, 51, 0.12);
+  --sidebar-w: 240px;
+  --transition: 180ms cubic-bezier(.4,0,.2,1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 20px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ==========================================================================
+   LAYOUT
+   ========================================================================== */
+
+#app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  transition: transform var(--transition);
+  z-index: 50;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 26px 10px;
+}
+
+.brand-dot {
+  width: 12px; height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--accent), var(--cat-saude));
+  flex-shrink: 0;
+}
+
+.brand-text {
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-2);
+  transition: background var(--transition), color var(--transition);
+  font-weight: 500;
+}
+
+.nav-item:hover { background: var(--surface-2); color: var(--text-1); }
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.sidebar-footer {
+  padding: 10px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 560px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  font-size: 15px;
+}
+
+#globalSearch {
+  width: 100%;
+  padding: 10px 16px 10px 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+#globalSearch:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 420px;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 8px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.search-result-item:hover { background: var(--surface-2); }
+
+.search-result-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.search-result-text { flex: 1; min-width: 0; }
+.search-result-title { font-weight: 500; }
+.search-result-meta { font-size: 12px; color: var(--text-3); }
+.search-empty { padding: 16px; color: var(--text-3); text-align: center; font-size: 13px; }
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.topbar-date { color: var(--text-2); font-size: 13px; white-space: nowrap; }
+
+.sync-btn { position: relative; font-size: 16px; }
+.sync-dot {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+  border: 2px solid var(--surface);
+  transition: background var(--transition);
+}
+.sync-dot.connecting { background: var(--warning); animation: pulseDot 1s ease-in-out infinite; }
+.sync-dot.synced { background: var(--success); }
+.sync-dot.error { background: var(--danger); }
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.sync-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 16px;
+}
+.sync-status-banner .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.sync-code-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-family: monospace;
+  font-size: 11.5px;
+  word-break: break-all;
+  max-height: 90px;
+  overflow-y: auto;
+  color: var(--text-2);
+}
+
+.tabs-mini {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+.tab-mini {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  border: none;
+  background: transparent;
+}
+.tab-mini.active { background: var(--surface); color: var(--accent-strong); box-shadow: var(--shadow-sm); }
+.tab-pane.hidden { display: none; }
+
+.only-mobile { display: none; }
+
+.filterbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.filterbar-sep {
+  width: 1px; height: 20px;
+  background: var(--border-strong);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.chip:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.chip-select {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.chip-clear { color: var(--text-3); border-style: dashed; }
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+}
+
+.view-header { margin-bottom: 22px; }
+.view-header h1 { font-size: 24px; }
+.view-subtitle { color: var(--text-2); margin-top: 4px; font-size: 13.5px; }
+
+.row-between {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.row-gap { display: flex; gap: 10px; }
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background var(--transition), transform var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover { background: var(--accent-strong); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+.btn-danger-text {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+.btn-danger-text:hover { text-decoration: underline; }
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--text-1); }
+
+.btn-add-item {
+  margin-top: 8px;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px;
+}
+
+/* ==========================================================================
+   DASHBOARD CARDS
+   ========================================================================== */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+  animation: fadeInUp 320ms ease both;
+}
+
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-icon {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.card-title {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  font-weight: 600;
+}
+
+.card-value {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.card-sub { color: var(--text-2); font-size: 13px; }
+
+.card-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.card-list-item {
+  font-size: 13px;
+  color: var(--text-2);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.card-list-item .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.card-empty { color: var(--text-3); font-size: 13px; font-style: italic; }
+
+.card-alert { border-color: var(--warning); background: var(--warning-soft); }
+
+/* ==========================================================================
+   CALENDAR — MONTH
+   ========================================================================== */
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.month-nav h2 { font-size: 17px; min-width: 160px; text-transform: capitalize; }
+
+.month-grid-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 2px;
+  margin-bottom: 6px;
+}
+.month-grid-weekdays span {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-height: 108px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.day-cell:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.day-cell.other-month { opacity: 0.35; }
+.day-cell.today { border-color: var(--accent); background: var(--accent-soft); }
+
+.day-num { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.day-cell.today .day-num { color: var(--accent-strong); }
+
+.day-events { display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+
+.event-pill {
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-more { font-size: 11px; color: var(--text-3); padding-left: 3px; }
+
+/* ==========================================================================
+   CALENDAR — WEEK
+   ========================================================================== */
+
+.week-scroll { overflow-x: auto; }
+
+.week-grid {
+  display: grid;
+  grid-template-columns: 60px repeat(7, minmax(140px, 1fr));
+  min-width: 900px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.week-head-cell {
+  padding: 12px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--surface-2);
+  position: sticky; top: 0;
+}
+.week-head-cell:first-child { border-left: none; }
+.week-head-cell .wd { font-size: 11px; color: var(--text-3); text-transform: uppercase; }
+.week-head-cell .wn { font-size: 16px; font-weight: 600; }
+.week-head-cell.today { background: var(--accent-soft); color: var(--accent-strong); }
+
+.week-hour-label {
+  font-size: 11px;
+  color: var(--text-3);
+  padding: 4px 6px;
+  text-align: right;
+  border-top: 1px solid var(--border);
+  height: 56px;
+  box-sizing: border-box;
+}
+
+.week-day-col {
+  border-left: 1px solid var(--border);
+  position: relative;
+}
+
+.week-slot {
+  height: 56px;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.week-slot:hover { background: var(--surface-2); }
+
+.week-event {
+  position: absolute;
+  left: 4px; right: 4px;
+  border-radius: 8px;
+  padding: 4px 8px;
+  color: #fff;
+  font-size: 11.5px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  line-height: 1.3;
+}
+.week-event .we-title { font-weight: 600; display: block; }
+.week-event .we-time { opacity: 0.85; font-size: 10.5px; }
+
+/* ==========================================================================
+   LIST STACK (generic rows) — treinos, casa, manutenção, procrastinação
+   ========================================================================== */
+
+.list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: box-shadow var(--transition), transform var(--transition), opacity var(--transition);
+  animation: fadeInUp 280ms ease both;
+}
+
+.row-card:hover { box-shadow: var(--shadow-sm); }
+
+.row-card.done { opacity: 0.55; }
+.row-card.done .row-title { text-decoration: line-through; }
+
+.row-check {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  margin-top: 2px;
+  background: var(--surface);
+}
+.row-check.checked {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+.row-check.checked::after { content: "✓"; font-size: 13px; }
+
+.row-body { flex: 1; min-width: 0; }
+.row-title { font-weight: 500; margin-bottom: 3px; }
+.row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.badge-cat { background: var(--accent-soft); color: var(--accent-strong); }
+.badge-pri-alta { background: var(--danger-soft); color: var(--danger); }
+.badge-pri-media { background: var(--warning-soft); color: #a56600; }
+.badge-pri-baixa { background: var(--success-soft); color: #1c8f63; }
+.badge-status-ok { background: var(--success-soft); color: #1c8f63; }
+.badge-status-warn { background: var(--warning-soft); color: #a56600; }
+.badge-status-late { background: var(--danger-soft); color: var(--danger); }
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.row-detail {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+
+.exercise-mini {
+  font-size: 12.5px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-top: 4px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-3);
+}
+.empty-state .es-icon { font-size: 32px; margin-bottom: 10px; }
+
+/* ==========================================================================
+   STATS ROW (workouts)
+   ========================================================================== */
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.stat-box .stat-value { font-size: 24px; font-weight: 600; }
+.stat-box .stat-label { color: var(--text-3); font-size: 12.5px; margin-top: 2px; }
+
+/* ==========================================================================
+   CHECKLIST / PRIORITIES COLUMNS
+   ========================================================================== */
+
+.checklist-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.checklist-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+.checklist-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.progress-pct { font-size: 13px; color: var(--text-2); font-weight: 600; }
+
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--cat-plantas));
+  border-radius: 999px;
+  transition: width 380ms cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.checklist-item:last-child { border-bottom: none; }
+.checklist-item .row-title { margin: 0; font-size: 13.5px; }
+.checklist-item .row-check { width: 19px; height: 19px; margin-top: 0; }
+
+/* ==========================================================================
+   PLANTS / SHOPPING GRID CARDS
+   ========================================================================== */
+
+.plant-card, .shop-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  animation: fadeInUp 280ms ease both;
+}
+
+.plant-photo {
+  width: 100%;
+  height: 110px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--success-soft), var(--accent-soft));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.plant-name { font-weight: 600; margin-bottom: 2px; }
+.plant-loc { color: var(--text-3); font-size: 12.5px; margin-bottom: 10px; }
+
+.plant-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-2);
+  padding: 6px 0;
+  border-top: 1px dashed var(--border);
+}
+
+.shopping-total {
+  margin-bottom: 16px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+
+.shop-category-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  font-weight: 600;
+  margin: 18px 0 10px;
+  grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   MODAL
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(20, 20, 35, 0.35);
+  backdrop-filter: blur(2px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+  animation: fadeIn 160ms ease both;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 220ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+}
+
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  outline: none;
+  transition: border-color var(--transition);
+}
+.form-control:focus { border-color: var(--accent); background: var(--surface); }
+textarea.form-control { resize: vertical; min-height: 70px; }
+
+.color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatch {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform var(--transition);
+}
+.swatch.selected { border-color: var(--text-1); transform: scale(1.12); }
+
+.exercise-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.field-hint { font-size: 11.5px; color: var(--text-3); margin-top: 4px; }
+
+/* ==========================================================================
+   TOAST
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  bottom: 26px; left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: var(--text-1);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  box-shadow: var(--shadow-lg);
+  z-index: 300;
+  display: flex; align-items: center; gap: 8px;
+  animation: toastIn 220ms ease both;
+}
+
+.toast.success::before { content: "✓"; color: var(--success); }
+.toast.error::before { content: "!"; color: var(--danger); }
+
+/* ==========================================================================
+   UTILITIES / ANIMATIONS
+   ========================================================================== */
+
+.hidden { display: none !important; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes pulseCheck {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.row-check.just-checked { animation: pulseCheck 320ms ease; }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .only-mobile { display: flex; }
+  .content { padding: 18px; }
+  .topbar { padding: 14px 16px; }
+  .filterbar { padding: 10px 16px; }
+  .form-row { grid-template-columns: 1fr; }
+  .week-grid { min-width: 760px; }
+}
+
+@media (max-width: 620px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .checklist-columns { grid-template-columns: 1fr; }
+  .exercise-row { grid-template-columns: 1fr 1fr; }
+}
+
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">Organização</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">◈</span><span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="calendar-month">
+        <span class="nav-icon">▦</span><span class="nav-label">Calendário</span>
+      </button>
+      <button class="nav-item" data-view="calendar-week">
+        <span class="nav-icon">▤</span><span class="nav-label">Agenda Semanal</span>
+      </button>
+      <button class="nav-item" data-view="workouts">
+        <span class="nav-icon">◐</span><span class="nav-label">Treinos</span>
+      </button>
+      <button class="nav-item" data-view="house">
+        <span class="nav-icon">⌂</span><span class="nav-label">Casa</span>
+      </button>
+      <button class="nav-item" data-view="plants">
+        <span class="nav-icon">✦</span><span class="nav-label">Plantas</span>
+      </button>
+      <button class="nav-item" data-view="checklist">
+        <span class="nav-icon">☑</span><span class="nav-label">Checklist</span>
+      </button>
+      <button class="nav-item" data-view="priorities">
+        <span class="nav-icon">★</span><span class="nav-label">Prioridades</span>
+      </button>
+      <button class="nav-item" data-view="procrastination">
+        <span class="nav-icon">◷</span><span class="nav-label">Procrastinando</span>
+      </button>
+      <button class="nav-item" data-view="maintenance">
+        <span class="nav-icon">⚙</span><span class="nav-label">Manutenção</span>
+      </button>
+      <button class="nav-item" data-view="shopping">
+        <span class="nav-icon">▧</span><span class="nav-label">Compras</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="sidebar-footer-text">Feito para o seu dia a dia</span>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="btnToggleSidebar" title="Menu">☰</button>
+
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="globalSearch" placeholder="Pesquisar em tudo... (compromissos, compras, plantas, treinos...)" autocomplete="off"/>
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn sync-btn" id="btnSync" title="Sincronização entre dispositivos">
+          <span class="sync-dot" id="syncStatusDot"></span>
+          <span class="sync-icon">☁</span>
+        </button>
+        <span class="topbar-date" id="topbarDate"></span>
+      </div>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="filterbar" id="filterbar">
+      <button class="chip" data-filter="today">Hoje</button>
+      <button class="chip" data-filter="week">Semana</button>
+      <button class="chip" data-filter="month">Mês</button>
+      <button class="chip" data-filter="pending">Pendentes</button>
+      <button class="chip" data-filter="done">Concluídos</button>
+      <span class="filterbar-sep"></span>
+      <select id="filterCategory" class="chip-select">
+        <option value="">Categoria</option>
+      </select>
+      <select id="filterPriority" class="chip-select">
+        <option value="">Prioridade</option>
+        <option value="alta">Alta</option>
+        <option value="media">Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+      <button class="chip chip-clear" id="btnClearFilters">Limpar filtros</button>
+    </div>
+
+    <!-- VIEWS -->
+    <main class="content" id="content">
+
+      <!-- DASHBOARD -->
+      <section class="view" id="view-dashboard">
+        <div class="view-header">
+          <h1>Olá 👋</h1>
+          <p class="view-subtitle" id="dashboardSubtitle">Aqui está o resumo do seu dia.</p>
+        </div>
+        <div class="cards-grid" id="dashboardCards"></div>
+      </section>
+
+      <!-- CALENDAR MONTH -->
+      <section class="view hidden" id="view-calendar-month">
+        <div class="view-header row-between">
+          <div>
+            <h1>Calendário</h1>
+            <p class="view-subtitle">Visão mensal dos seus compromissos.</p>
+          </div>
+          <button class="btn-primary" id="btnNewAppointmentMonth">+ Novo compromisso</button>
+        </div>
+        <div class="month-nav">
+          <button class="icon-btn" id="prevMonth">‹</button>
+          <h2 id="monthLabel"></h2>
+          <button class="icon-btn" id="nextMonth">›</button>
+          <button class="btn-ghost" id="btnTodayMonth">Hoje</button>
+        </div>
+        <div class="month-grid-weekdays">
+          <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+        </div>
+        <div class="month-grid" id="monthGrid"></div>
+      </section>
+
+      <!-- CALENDAR WEEK -->
+      <section class="view hidden" id="view-calendar-week">
+        <div class="view-header row-between">
+          <div>
+            <h1>Agenda Semanal</h1>
+            <p class="view-subtitle">Toda a sua semana, de relance.</p>
+          </div>
+          <button class="btn-primary" id="btnNewAppointmentWeek">+ Novo compromisso</button>
+        </div>
+        <div class="month-nav">
+          <button class="icon-btn" id="prevWeek">‹</button>
+          <h2 id="weekLabel"></h2>
+          <button class="icon-btn" id="nextWeek">›</button>
+          <button class="btn-ghost" id="btnTodayWeek">Hoje</button>
+        </div>
+        <div class="week-scroll">
+          <div class="week-grid" id="weekGrid"></div>
+        </div>
+      </section>
+
+      <!-- WORKOUTS -->
+      <section class="view hidden" id="view-workouts">
+        <div class="view-header row-between">
+          <div>
+            <h1>Treinos</h1>
+            <p class="view-subtitle">Acompanhe sua consistência.</p>
+          </div>
+          <button class="btn-primary" id="btnNewWorkout">+ Novo treino</button>
+        </div>
+        <div class="stats-row" id="workoutStats"></div>
+        <div class="list-stack" id="workoutList"></div>
+      </section>
+
+      <!-- HOUSE -->
+      <section class="view hidden" id="view-house">
+        <div class="view-header row-between">
+          <div>
+            <h1>Organização da Casa</h1>
+            <p class="view-subtitle">Tarefas recorrentes do lar.</p>
+          </div>
+          <button class="btn-primary" id="btnNewHouseTask">+ Nova tarefa</button>
+        </div>
+        <div class="list-stack" id="houseList"></div>
+      </section>
+
+      <!-- PLANTS -->
+      <section class="view hidden" id="view-plants">
+        <div class="view-header row-between">
+          <div>
+            <h1>Cuidados com as Plantas</h1>
+            <p class="view-subtitle">Regas e adubações em dia.</p>
+          </div>
+          <button class="btn-primary" id="btnNewPlant">+ Nova planta</button>
+        </div>
+        <div class="cards-grid" id="plantsGrid"></div>
+      </section>
+
+      <!-- CHECKLIST -->
+      <section class="view hidden" id="view-checklist">
+        <div class="view-header">
+          <h1>Checklist</h1>
+          <p class="view-subtitle">Rotinas diárias, semanais e mensais.</p>
+        </div>
+        <div class="checklist-columns">
+          <div class="checklist-col">
+            <div class="checklist-col-head">
+              <h3>Diário</h3>
+              <span class="progress-pct" id="pctDaily">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="barDaily"></div></div>
+            <div class="list-stack" id="checklistDaily"></div>
+            <button class="btn-ghost btn-add-item" data-checklist="daily">+ Adicionar item</button>
+          </div>
+          <div class="checklist-col">
+            <div class="checklist-col-head">
+              <h3>Semanal</h3>
+              <span class="progress-pct" id="pctWeekly">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="barWeekly"></div></div>
+            <div class="list-stack" id="checklistWeekly"></div>
+            <button class="btn-ghost btn-add-item" data-checklist="weekly">+ Adicionar item</button>
+          </div>
+          <div class="checklist-col">
+            <div class="checklist-col-head">
+              <h3>Mensal</h3>
+              <span class="progress-pct" id="pctMonthly">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="barMonthly"></div></div>
+            <div class="list-stack" id="checklistMonthly"></div>
+            <button class="btn-ghost btn-add-item" data-checklist="monthly">+ Adicionar item</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIORITIES -->
+      <section class="view hidden" id="view-priorities">
+        <div class="view-header row-between">
+          <div>
+            <h1>Prioridades</h1>
+            <p class="view-subtitle">O que realmente importa agora.</p>
+          </div>
+          <button class="btn-primary" id="btnNewPriority">+ Nova prioridade</button>
+        </div>
+        <div class="checklist-columns">
+          <div class="checklist-col">
+            <div class="checklist-col-head"><h3>Hoje</h3></div>
+            <div class="list-stack" id="priorityToday"></div>
+          </div>
+          <div class="checklist-col">
+            <div class="checklist-col-head"><h3>Semana</h3></div>
+            <div class="list-stack" id="priorityWeek"></div>
+          </div>
+          <div class="checklist-col">
+            <div class="checklist-col-head"><h3>Mês</h3></div>
+            <div class="list-stack" id="priorityMonth"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCRASTINATION -->
+      <section class="view hidden" id="view-procrastination">
+        <div class="view-header row-between">
+          <div>
+            <h1>Estou procrastinando</h1>
+            <p class="view-subtitle">Aquilo que você lembra, mas ainda não fez.</p>
+          </div>
+          <button class="btn-primary" id="btnNewProcrastination">+ Adicionar item</button>
+        </div>
+        <div class="list-stack" id="procrastinationList"></div>
+      </section>
+
+      <!-- MAINTENANCE -->
+      <section class="view hidden" id="view-maintenance">
+        <div class="view-header row-between">
+          <div>
+            <h1>Manutenção da Casa</h1>
+            <p class="view-subtitle">O que precisa de atenção periódica.</p>
+          </div>
+          <button class="btn-primary" id="btnNewMaintenance">+ Nova manutenção</button>
+        </div>
+        <div class="list-stack" id="maintenanceList"></div>
+      </section>
+
+      <!-- SHOPPING -->
+      <section class="view hidden" id="view-shopping">
+        <div class="view-header row-between">
+          <div>
+            <h1>Lista de Compras</h1>
+            <p class="view-subtitle">Organizada por categoria.</p>
+          </div>
+          <div class="row-gap">
+            <button class="btn-ghost" id="btnClearDoneShopping">Limpar concluídos</button>
+            <button class="btn-primary" id="btnNewShopping">+ Novo item</button>
+          </div>
+        </div>
+        <div class="shopping-total" id="shoppingTotal"></div>
+        <div class="cards-grid" id="shoppingGrid"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <h3 id="modalTitle">Título</h3>
+      <button class="icon-btn" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   ORGANIZAÇÃO PESSOAL — script.js
+   Estado + persistência (localStorage) + renderização de todas as views.
+
+   A camada de dados é isolada no objeto `DB` (ver seção "DATA LAYER").
+   Toda leitura/escrita do app passa por ele, então trocar localStorage por
+   uma API/banco de dados no futuro exige alterar apenas essa seção.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     CONFIG / CONSTANTES
+     ======================================================================== */
+
+  const STORAGE_KEY = 'organizacaoPessoal_v1';
+
+  const CATEGORIES = {
+    treino:   { label: 'Treino',   color: '#ff8a5b', icon: '🏋' },
+    trabalho: { label: 'Trabalho', color: '#4c8cff', icon: '💼' },
+    casa:     { label: 'Casa',     color: '#35c48c', icon: '🏠' },
+    plantas:  { label: 'Plantas',  color: '#4caf50', icon: '🌱' },
+    saude:    { label: 'Saúde',    color: '#f0466b', icon: '❤️' },
+    igreja:   { label: 'Igreja',   color: '#9c6ade', icon: '⛪' },
+    familia:  { label: 'Família',  color: '#f5a524', icon: '👨‍👩‍👧' },
+    compras:  { label: 'Compras',  color: '#24b3c4', icon: '🛒' },
+    outros:   { label: 'Outros',   color: '#8a8fa3', icon: '📌' },
+  };
+
+  const PRIORITY_LABELS = { alta: 'Alta', media: 'Média', baixa: 'Baixa' };
+  const PRIORITY_ORDER = { alta: 0, media: 1, baixa: 2 };
+
+  const WEEKDAY_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const MONTH_NAMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+  const HOUSE_FREQ_LABELS = { daily: 'Diária', weekly: 'Semanal', biweekly: 'Quinzenal', monthly: 'Mensal' };
+  const HOUSE_FREQ_DAYS = { daily: 1, weekly: 7, biweekly: 14, monthly: 30 };
+
+  const WEEK_START_HOUR = 6;
+  const WEEK_END_HOUR = 23;
+
+  /* ========================================================================
+     UTILITÁRIOS DE DATA
+     ======================================================================== */
+
+  function todayDate() {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function toISO(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function todayISO() { return toISO(todayDate()); }
+
+  function fromISO(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function addDays(date, n) {
+    const d = new Date(date);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  function addDaysISO(iso, n) { return toISO(addDays(fromISO(iso), n)); }
+
+  function startOfWeek(date) {
+    const d = new Date(date);
+    d.setDate(d.getDate() - d.getDay());
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function daysBetween(iso1, iso2) {
+    const a = fromISO(iso1), b = fromISO(iso2);
+    return Math.round((b - a) / 86400000);
+  }
+
+  function isoWeekKey(date) {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + 4 - (d.getDay() || 7));
+    const yearStart = new Date(d.getFullYear(), 0, 1);
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getFullYear()}-W${weekNo}`;
+  }
+
+  function monthKey(date) { return `${date.getFullYear()}-${date.getMonth()}`; }
+
+  function formatDateBR(iso) {
+    if (!iso) return '—';
+    const d = fromISO(iso);
+    return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+  }
+
+  function formatDateLong(iso) {
+    const d = fromISO(iso);
+    return `${d.getDate()} de ${MONTH_NAMES[d.getMonth()]}`;
+  }
+
+  function uid() { return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9); }
+
+  function escapeHtml(str) {
+    if (str === undefined || str === null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function clampPct(n) { return Math.max(0, Math.min(100, n)); }
+
+  /* ========================================================================
+     DATA LAYER — localStorage (isolado para facilitar migração futura)
+     ======================================================================== */
+
+  function defaultState() {
+    const today = todayISO();
+    return {
+      appointments: [
+        { id: uid(), title: 'Academia', date: today, startTime: '08:00', endTime: '09:00', category: 'treino', description: '', priority: 'media', reminder: { enabled: false, minutesBefore: 30 } },
+        { id: uid(), title: 'Trabalho', date: today, startTime: '09:30', endTime: '18:00', category: 'trabalho', description: '', priority: 'alta', reminder: { enabled: false, minutesBefore: 30 } },
+        { id: uid(), title: 'Missa', date: today, startTime: '20:00', endTime: '21:00', category: 'igreja', description: '', priority: 'baixa', reminder: { enabled: false, minutesBefore: 30 } },
+        { id: uid(), title: 'Regar plantas', date: today, startTime: '22:00', endTime: '22:15', category: 'plantas', description: '', priority: 'media', reminder: { enabled: false, minutesBefore: 30 } },
+      ],
+      workouts: [
+        { id: uid(), name: 'Treino A — Peito e Tríceps', muscleGroup: 'Peito / Tríceps', exercises: [
+            { name: 'Supino reto', sets: 4, reps: 10, load: '40kg', notes: '' },
+            { name: 'Tríceps corda', sets: 3, reps: 12, load: '20kg', notes: '' },
+          ], notes: '', history: [] },
+        { id: uid(), name: 'Treino B — Costas e Bíceps', muscleGroup: 'Costas / Bíceps', exercises: [
+            { name: 'Puxada frente', sets: 4, reps: 10, load: '45kg', notes: '' },
+          ], notes: '', history: [] },
+      ],
+      houseTasks: [
+        { id: uid(), name: 'Limpar cozinha', frequency: 'daily', lastDone: null, notes: '' },
+        { id: uid(), name: 'Lavar banheiro', frequency: 'weekly', lastDone: null, notes: '' },
+        { id: uid(), name: 'Trocar roupa de cama', frequency: 'weekly', lastDone: null, notes: '' },
+        { id: uid(), name: 'Limpar janelas', frequency: 'monthly', lastDone: null, notes: '' },
+      ],
+      plants: [
+        { id: uid(), name: 'Espada de São Jorge', photo: '', location: 'Sala', waterFreqDays: 7, fertilizeFreqDays: 60, notes: '', lastWatered: null, lastFertilized: null },
+        { id: uid(), name: 'Suculenta', photo: '', location: 'Varanda', waterFreqDays: 10, fertilizeFreqDays: 90, notes: '', lastWatered: null, lastFertilized: null },
+      ],
+      checklists: {
+        daily: [
+          { id: uid(), text: 'Beber água', done: false },
+          { id: uid(), text: 'Arrumar cama', done: false },
+          { id: uid(), text: 'Ler', done: false },
+        ],
+        weekly: [
+          { id: uid(), text: 'Organizar mesa', done: false },
+        ],
+        monthly: [
+          { id: uid(), text: 'Revisar finanças', done: false },
+        ],
+      },
+      checklistMeta: { dailyReset: today, weeklyReset: isoWeekKey(todayDate()), monthlyReset: monthKey(todayDate()) },
+      priorities: [
+        { id: uid(), title: 'Fechar relatório mensal', importance: 'alta', scope: 'today', deadline: today, status: 'pending', createdAt: today },
+      ],
+      procrastination: [],
+      maintenance: [
+        { id: uid(), name: 'Trocar filtro', periodicityDays: 90, lastDone: null, notes: '' },
+        { id: uid(), name: 'Limpar caixa d\'água', periodicityDays: 180, lastDone: null, notes: '' },
+      ],
+      shopping: [
+        { id: uid(), name: 'Arroz', quantity: '1 pacote', category: 'mercado', estPrice: 25, done: false },
+        { id: uid(), name: 'Sabonete', quantity: '2 un', category: 'farmacia', estPrice: 8, done: false },
+      ],
+    };
+  }
+
+  let state = null;
+
+  function mergeWithDefaults(parsed) {
+    const base = defaultState();
+    return Object.assign({}, base, parsed, {
+      checklists: Object.assign({}, base.checklists, parsed.checklists || {}),
+      checklistMeta: Object.assign({}, base.checklistMeta, parsed.checklistMeta || {}),
+    });
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      // merge com default para garantir chaves novas em futuras versões
+      return mergeWithDefaults(JSON.parse(raw));
+    } catch (e) {
+      console.error('Erro ao carregar dados, iniciando do zero.', e);
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (!isApplyingRemoteUpdate) pushStateToCloud();
+  }
+
+  /* ========================================================================
+     SINCRONIZAÇÃO EM TEMPO REAL (Firebase Firestore, opcional)
+     A sincronização é totalmente opcional: sem configurá-la, o app funciona
+     100% no localStorage, como antes. Ao configurar, cada saveState() também
+     envia o estado inteiro para um documento no Firestore, e um listener em
+     tempo real (onSnapshot) atualiza este dispositivo sempre que outro
+     dispositivo/pessoa conectado ao mesmo "espaço" salvar algo.
+     ======================================================================== */
+
+  const SYNC_CONFIG_KEY = 'organizacaoPessoal_syncConfig_v1';
+
+  let syncConfig = null;
+  let fbApp = null, fbAuth = null, fbDb = null, unsubscribeSnapshot = null;
+  let isApplyingRemoteUpdate = false;
+  let cloudPushTimer = null;
+  let syncStatus = 'offline'; // offline | connecting | synced | error
+
+  function loadSyncConfig() {
+    try {
+      const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function saveSyncConfig(cfg) {
+    syncConfig = cfg;
+    if (cfg) localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
+    else localStorage.removeItem(SYNC_CONFIG_KEY);
+  }
+
+  function setSyncStatus(status) {
+    syncStatus = status;
+    const dot = document.getElementById('syncStatusDot');
+    const btn = document.getElementById('btnSync');
+    if (!dot || !btn) return;
+    dot.className = 'sync-dot ' + (status === 'offline' ? '' : status);
+    const titles = {
+      offline: 'Sincronização não configurada — clique para ativar',
+      connecting: 'Conectando...',
+      synced: 'Sincronizado em tempo real',
+      error: 'Erro de sincronização — clique para verificar',
+    };
+    btn.title = titles[status] || '';
+  }
+
+  function encodeShareCode(cfg) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+  }
+
+  function decodeShareCode(code) {
+    try { return JSON.parse(decodeURIComponent(escape(atob(code.trim())))); }
+    catch (e) { return null; }
+  }
+
+  function pushStateToCloud() {
+    if (!fbDb || !syncConfig) return;
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(() => {
+      setSyncStatus('connecting');
+      fbDb.collection('workspaces').doc(syncConfig.workspaceId).set({
+        data: state,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      }).then(() => setSyncStatus('synced'))
+        .catch(err => { console.error('Erro ao sincronizar:', err); setSyncStatus('error'); });
+    }, 500);
+  }
+
+  function connectSync(cfg, opts) {
+    opts = opts || {};
+    if (!window.firebase) {
+      showToast('Não foi possível carregar a biblioteca de sincronização. Verifique sua internet.', 'error');
+      setSyncStatus('error');
+      return;
+    }
+    try {
+      saveSyncConfig(cfg);
+      setSyncStatus('connecting');
+      if (!fbApp) fbApp = firebase.initializeApp(cfg.firebaseConfig);
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+      fbAuth.signInAnonymously().then(() => {
+        const docRef = fbDb.collection('workspaces').doc(cfg.workspaceId);
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        unsubscribeSnapshot = docRef.onSnapshot((snap) => {
+          if (snap.exists) {
+            const remote = snap.data() && snap.data().data;
+            if (remote) {
+              isApplyingRemoteUpdate = true;
+              state = mergeWithDefaults(remote);
+              applyChecklistAutoReset();
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              renderAll();
+              isApplyingRemoteUpdate = false;
+            }
+          } else {
+            docRef.set({ data: state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+          }
+          setSyncStatus('synced');
+        }, (err) => {
+          console.error('Erro no listener de sincronização:', err);
+          setSyncStatus('error');
+        });
+        if (!opts.silent) showToast('Sincronização conectada! 🎉');
+      }).catch(err => {
+        console.error('Erro de autenticação:', err);
+        setSyncStatus('error');
+        if (!opts.silent) showToast('Erro ao conectar. Confira a configuração e as regras do Firestore.', 'error');
+      });
+    } catch (e) {
+      console.error(e);
+      setSyncStatus('error');
+      if (!opts.silent) showToast('Configuração inválida.', 'error');
+    }
+  }
+
+  function disconnectSync() {
+    if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+    saveSyncConfig(null);
+    setSyncStatus('offline');
+    showToast('Sincronização desconectada. Seus dados continuam salvos neste dispositivo.');
+  }
+
+  function openSyncModal() {
+    const connected = !!syncConfig;
+    const statusLabel = { offline: 'Não conectado', connecting: 'Conectando...', synced: 'Sincronizado ✓', error: 'Erro de conexão' }[syncStatus];
+    const statusColor = { offline: 'var(--text-3)', connecting: 'var(--warning)', synced: 'var(--success)', error: 'var(--danger)' }[syncStatus];
+
+    openModal('Sincronização entre dispositivos', `
+      <div class="sync-status-banner"><span class="dot" style="background:${statusColor}"></span> ${statusLabel}</div>
+      ${connected ? `
+        <p style="color:var(--text-2);font-size:13px;margin-bottom:14px;">Envie o código abaixo para quem você quer que veja e edite este sistema junto com você (ex: pelo WhatsApp). A pessoa só precisa colar esse código na tela de sincronização dela.</p>
+        <div class="form-group">
+          <label>Seu código de sincronização</label>
+          <div class="sync-code-box" id="shareCodeBox">${escapeHtml(encodeShareCode(syncConfig))}</div>
+        </div>
+        <div class="field-hint">Espaço: ${escapeHtml(syncConfig.workspaceId)}</div>
+        <div class="modal-footer">
+          <button class="btn-danger-text" id="btnDisconnectSync">Desconectar</button>
+          <button class="btn-primary" id="btnCopyCode">Copiar código</button>
+        </div>
+      ` : `
+        <div class="tabs-mini">
+          <button class="tab-mini active" data-tab="join">Entrar com código</button>
+          <button class="tab-mini" data-tab="create">Criar sincronização</button>
+        </div>
+        <div class="tab-pane" id="tabJoin">
+          <div class="form-group">
+            <label>Cole aqui o código que a outra pessoa te enviou</label>
+            <textarea class="form-control" id="joinCode" rows="4" placeholder="Cole o código de sincronização aqui..."></textarea>
+          </div>
+          <div class="modal-footer"><span></span><button class="btn-primary" id="btnJoin">Conectar</button></div>
+        </div>
+        <div class="tab-pane hidden" id="tabCreate">
+          <p style="color:var(--text-2);font-size:12.5px;margin-bottom:12px;">Para sincronizar em tempo real entre celular, computador e outras pessoas, é preciso um banco de dados gratuito (Firebase). Leva alguns minutos e só precisa ser feito uma vez — depois é só compartilhar o código com quem quiser.</p>
+          <div class="form-group">
+            <label>Nome do espaço (ex: familia-silva)</label>
+            <input class="form-control" id="workspaceId" placeholder="um-nome-unico-sem-espacos" />
+          </div>
+          <div class="form-group">
+            <label>Configuração do Firebase (cole o objeto firebaseConfig)</label>
+            <textarea class="form-control" id="firebaseConfigInput" rows="6" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", ...}'></textarea>
+            <div class="field-hint">Não sabe como conseguir isso? É só pedir "me mostra o passo a passo do Firebase" na conversa.</div>
+          </div>
+          <div class="modal-footer"><span></span><button class="btn-primary" id="btnCreate">Conectar</button></div>
+        </div>
+      `}
+    `, (body) => {
+      if (connected) {
+        body.querySelector('#btnDisconnectSync').addEventListener('click', () => {
+          openConfirmModal('Desconectar a sincronização? Cada dispositivo volta a guardar seus próprios dados separadamente.', () => {
+            disconnectSync(); closeModal();
+          });
+        });
+        body.querySelector('#btnCopyCode').addEventListener('click', () => {
+          const code = encodeShareCode(syncConfig);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(() => showToast('Código copiado!')).catch(() => showToast('Não foi possível copiar. Selecione o texto manualmente.', 'error'));
+          } else {
+            showToast('Selecione o texto acima e copie manualmente.', 'error');
+          }
+        });
+      } else {
+        body.querySelectorAll('.tab-mini').forEach(tab => {
+          tab.addEventListener('click', () => {
+            body.querySelectorAll('.tab-mini').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            body.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+            body.querySelector('#tab' + (tab.dataset.tab === 'join' ? 'Join' : 'Create')).classList.remove('hidden');
+          });
+        });
+        body.querySelector('#btnJoin').addEventListener('click', () => {
+          const code = body.querySelector('#joinCode').value.trim();
+          if (!code) { showToast('Cole o código primeiro.', 'error'); return; }
+          const cfg = decodeShareCode(code);
+          if (!cfg || !cfg.firebaseConfig || !cfg.workspaceId) { showToast('Código inválido.', 'error'); return; }
+          connectSync(cfg);
+          closeModal();
+        });
+        body.querySelector('#btnCreate').addEventListener('click', () => {
+          const workspaceId = body.querySelector('#workspaceId').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+          const raw = body.querySelector('#firebaseConfigInput').value.trim();
+          if (!workspaceId) { showToast('Dê um nome ao seu espaço.', 'error'); return; }
+          let firebaseConfig;
+          try { firebaseConfig = JSON.parse(raw); } catch (e) { showToast('Configuração inválida — confira o formato JSON.', 'error'); return; }
+          connectSync({ firebaseConfig, workspaceId });
+          closeModal();
+        });
+      }
+    });
+  }
+
+  function setupSync() {
+    document.getElementById('btnSync').addEventListener('click', openSyncModal);
+    syncConfig = loadSyncConfig();
+    if (syncConfig) connectSync(syncConfig, { silent: true });
+    else setSyncStatus('offline');
+  }
+
+  function applyChecklistAutoReset() {
+    const today = todayDate();
+    const dKey = todayISO();
+    const wKey = isoWeekKey(today);
+    const mKey = monthKey(today);
+    let changed = false;
+    if (state.checklistMeta.dailyReset !== dKey) {
+      state.checklists.daily.forEach(i => i.done = false);
+      state.checklistMeta.dailyReset = dKey;
+      changed = true;
+    }
+    if (state.checklistMeta.weeklyReset !== wKey) {
+      state.checklists.weekly.forEach(i => i.done = false);
+      state.checklistMeta.weeklyReset = wKey;
+      changed = true;
+    }
+    if (state.checklistMeta.monthlyReset !== mKey) {
+      state.checklists.monthly.forEach(i => i.done = false);
+      state.checklistMeta.monthlyReset = mKey;
+      changed = true;
+    }
+    if (changed) saveState();
+  }
+
+  /* ========================================================================
+     ESTADO DE UI (não persistido)
+     ======================================================================== */
+
+  const ui = {
+    view: 'dashboard',
+    monthCursor: todayDate(),
+    weekCursor: startOfWeek(todayDate()),
+    filters: { range: '', category: '', priority: '', status: '' },
+    searchTerm: '',
+  };
+
+  /* ========================================================================
+     COMPUTAÇÕES DERIVADAS
+     ======================================================================== */
+
+  function getAppointmentsForDate(iso) {
+    return state.appointments
+      .filter(a => a.date === iso)
+      .sort((a, b) => a.startTime.localeCompare(b.startTime));
+  }
+
+  function getAppointmentsInRange(startIso, endIso) {
+    return state.appointments.filter(a => a.date >= startIso && a.date <= endIso);
+  }
+
+  function getNextAppointment() {
+    const now = new Date();
+    const nowISO = todayISO();
+    const nowTime = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    const upcoming = state.appointments
+      .filter(a => a.date > nowISO || (a.date === nowISO && a.startTime >= nowTime))
+      .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+    return upcoming[0] || null;
+  }
+
+  function plantStatus(plant) {
+    const nextWater = plant.lastWatered ? addDaysISO(plant.lastWatered, plant.waterFreqDays) : todayISO();
+    const nextFertilize = plant.lastFertilized ? addDaysISO(plant.lastFertilized, plant.fertilizeFreqDays) : null;
+    const today = todayISO();
+    const daysToWater = daysBetween(today, nextWater);
+    let status = 'ok';
+    if (daysToWater <= 0) status = 'late';
+    else if (daysToWater <= 1) status = 'warn';
+    return { nextWater, nextFertilize, daysToWater, status };
+  }
+
+  function houseTaskStatus(task) {
+    const freqDays = HOUSE_FREQ_DAYS[task.frequency];
+    const nextDue = task.lastDone ? addDaysISO(task.lastDone, freqDays) : todayISO();
+    const daysTo = daysBetween(todayISO(), nextDue);
+    let status = 'ok';
+    if (daysTo <= 0) status = 'late';
+    else if (daysTo <= 1) status = 'warn';
+    return { nextDue, daysTo, status };
+  }
+
+  function maintenanceStatus(item) {
+    const nextDue = item.lastDone ? addDaysISO(item.lastDone, item.periodicityDays) : todayISO();
+    const daysTo = daysBetween(todayISO(), nextDue);
+    let status = 'ok';
+    if (daysTo <= 0) status = 'late';
+    else if (daysTo <= 7) status = 'warn';
+    return { nextDue, daysTo, status };
+  }
+
+  function workoutStats() {
+    const weekStart = startOfWeek(todayDate());
+    const weekStartISO = toISO(weekStart);
+    const weekEndISO = toISO(addDays(weekStart, 6));
+    let sessionsThisWeek = 0;
+    const doneDaysSet = new Set();
+    state.workouts.forEach(w => {
+      (w.history || []).forEach(d => {
+        if (d >= weekStartISO && d <= weekEndISO) sessionsThisWeek++;
+        doneDaysSet.add(d);
+      });
+    });
+    const daysWithWorkoutThisWeek = new Set(
+      state.workouts.flatMap(w => (w.history || []).filter(d => d >= weekStartISO && d <= weekEndISO))
+    ).size;
+    // dias consecutivos
+    let streak = 0;
+    let cursor = todayDate();
+    while (true) {
+      const iso = toISO(cursor);
+      if (doneDaysSet.has(iso)) { streak++; cursor = addDays(cursor, -1); }
+      else break;
+    }
+    const pct = clampPct(Math.round((daysWithWorkoutThisWeek / 7) * 100));
+    return { sessionsThisWeek, streak, pct, doneDaysSet };
+  }
+
+  function isWorkoutDoneToday(w) { return (w.history || []).includes(todayISO()); }
+
+  /* ========================================================================
+     TOAST
+     ======================================================================== */
+
+  let toastTimer = null;
+  function showToast(message, type) {
+    const el = document.getElementById('toast');
+    el.textContent = message;
+    el.className = 'toast ' + (type || 'success');
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+  }
+
+  /* ========================================================================
+     MODAL GENÉRICO
+     ======================================================================== */
+
+  function openModal(title, bodyHtml, onMount) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = bodyHtml;
+    document.getElementById('modalOverlay').classList.remove('hidden');
+    if (typeof onMount === 'function') onMount(document.getElementById('modalBody'));
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.add('hidden');
+    document.getElementById('modalBody').innerHTML = '';
+  }
+
+  function openConfirmModal(message, onConfirm) {
+    openModal('Confirmar', `
+      <p style="margin-bottom:20px;color:var(--text-2);">${escapeHtml(message)}</p>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cfCancel">Cancelar</button>
+        <button class="btn-primary" id="cfOk" style="background:var(--danger)">Excluir</button>
+      </div>
+    `, (body) => {
+      body.querySelector('#cfCancel').addEventListener('click', closeModal);
+      body.querySelector('#cfOk').addEventListener('click', () => { onConfirm(); closeModal(); });
+    });
+  }
+
+  function categoryOptionsHtml(selected) {
+    return Object.keys(CATEGORIES).map(key =>
+      `<option value="${key}" ${key === selected ? 'selected' : ''}>${CATEGORIES[key].icon} ${CATEGORIES[key].label}</option>`
+    ).join('');
+  }
+
+  function priorityOptionsHtml(selected) {
+    return Object.keys(PRIORITY_LABELS).map(key =>
+      `<option value="${key}" ${key === selected ? 'selected' : ''}>${PRIORITY_LABELS[key]}</option>`
+    ).join('');
+  }
+
+  /* ========================================================================
+     ROTEAMENTO DE VIEWS
+     ======================================================================== */
+
+  function switchView(viewName) {
+    ui.view = viewName;
+    document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+    document.getElementById('view-' + viewName).classList.remove('hidden');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewName));
+    document.getElementById('sidebar').classList.remove('open');
+    renderCurrentView();
+  }
+
+  function renderCurrentView() {
+    switch (ui.view) {
+      case 'dashboard': renderDashboard(); break;
+      case 'calendar-month': renderMonth(); break;
+      case 'calendar-week': renderWeek(); break;
+      case 'workouts': renderWorkouts(); break;
+      case 'house': renderHouse(); break;
+      case 'plants': renderPlants(); break;
+      case 'checklist': renderChecklists(); break;
+      case 'priorities': renderPriorities(); break;
+      case 'procrastination': renderProcrastination(); break;
+      case 'maintenance': renderMaintenance(); break;
+      case 'shopping': renderShopping(); break;
+    }
+  }
+
+  function renderAll() {
+    renderCurrentView();
+  }
+
+  /* ========================================================================
+     FILTROS
+     ======================================================================== */
+
+  function matchesRange(iso) {
+    if (!ui.filters.range || !iso) return true;
+    const today = todayISO();
+    if (ui.filters.range === 'today') return iso === today;
+    if (ui.filters.range === 'week') {
+      const ws = toISO(startOfWeek(todayDate()));
+      const we = toISO(addDays(startOfWeek(todayDate()), 6));
+      return iso >= ws && iso <= we;
+    }
+    if (ui.filters.range === 'month') {
+      const d = fromISO(iso);
+      const now = todayDate();
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+    }
+    return true;
+  }
+
+  function matchesCategory(cat) { return !ui.filters.category || cat === ui.filters.category; }
+  function matchesPriority(pri) { return !ui.filters.priority || pri === ui.filters.priority; }
+  function matchesStatus(doneBool) {
+    if (!ui.filters.status) return true;
+    if (ui.filters.status === 'done') return !!doneBool;
+    if (ui.filters.status === 'pending') return !doneBool;
+    return true;
+  }
+
+  /* ========================================================================
+     DASHBOARD
+     ======================================================================== */
+
+  function renderDashboard() {
+    const today = todayISO();
+    const todaysAppts = getAppointmentsForDate(today);
+    const next = getNextAppointment();
+    const pendingPriorities = state.priorities.filter(p => p.status !== 'done');
+    const wStats = workoutStats();
+    const habitsToday = state.checklists.daily;
+    const habitsDone = habitsToday.filter(h => h.done).length;
+    const plantsNeedCare = state.plants.filter(p => plantStatus(p).status !== 'ok');
+    const shoppingPending = state.shopping.filter(s => !s.done);
+    const maintenanceDue = state.maintenance.filter(m => maintenanceStatus(m).status !== 'ok');
+    const procrastinationCount = state.procrastination.length;
+    const priorityToday = state.priorities.filter(p => p.scope === 'today' && p.status !== 'done');
+
+    document.getElementById('dashboardSubtitle').textContent =
+      `Hoje é ${formatDateLong(today)} · ${todaysAppts.length} compromisso(s) na agenda.`;
+
+    const cards = [];
+
+    cards.push(cardHtml({
+      icon: '◈', title: 'Compromissos de hoje', value: todaysAppts.length,
+      sub: todaysAppts.length ? '' : 'Nenhum compromisso hoje.',
+      list: todaysAppts.slice(0, 4).map(a => ({ dot: CATEGORIES[a.category].color, text: `${a.startTime} ${a.title}` })),
+    }));
+
+    cards.push(cardHtml({
+      icon: '→', title: 'Próximo compromisso',
+      value: next ? next.title : '—',
+      sub: next ? `${next.date === today ? 'Hoje' : formatDateBR(next.date)} às ${next.startTime}` : 'Nada agendado.',
+    }));
+
+    cards.push(cardHtml({
+      icon: '★', title: 'Prioridades pendentes', value: pendingPriorities.length,
+      sub: priorityToday.length ? `${priorityToday.length} para hoje` : 'Nenhuma para hoje.',
+      list: priorityToday.slice(0, 4).map(p => ({ dot: 'var(--pri-' + p.importance + ')', text: p.title })),
+    }));
+
+    cards.push(cardHtml({
+      icon: '◐', title: 'Treinos da semana', value: `${wStats.sessionsThisWeek}`,
+      sub: `${wStats.streak} dia(s) consecutivos · ${wStats.pct}% da semana`,
+    }));
+
+    cards.push(cardHtml({
+      icon: '☑', title: 'Hábitos concluídos hoje', value: `${habitsDone}/${habitsToday.length}`,
+      sub: habitsToday.length ? `${clampPct(Math.round((habitsDone / (habitsToday.length || 1)) * 100))}% do checklist diário` : 'Nenhum hábito cadastrado.',
+    }));
+
+    cards.push(cardHtml({
+      icon: '✦', title: 'Plantas para cuidar', value: plantsNeedCare.length,
+      sub: plantsNeedCare.length ? 'Precisam de água em breve.' : 'Tudo em dia! 🌿',
+      alert: plantsNeedCare.length > 0,
+      list: plantsNeedCare.slice(0, 4).map(p => ({ dot: 'var(--warning)', text: p.name })),
+    }));
+
+    cards.push(cardHtml({
+      icon: '▧', title: 'Compras pendentes', value: shoppingPending.length,
+      sub: shoppingPending.length ? '' : 'Lista em dia.',
+      list: shoppingPending.slice(0, 4).map(s => ({ dot: CATEGORIES.compras.color, text: s.name })),
+    }));
+
+    cards.push(cardHtml({
+      icon: '⚙', title: 'Manutenções da casa', value: maintenanceDue.length,
+      sub: maintenanceDue.length ? 'Precisam de atenção.' : 'Tudo em dia.',
+      alert: maintenanceDue.length > 0,
+      list: maintenanceDue.slice(0, 4).map(m => ({ dot: 'var(--warning)', text: m.name })),
+    }));
+
+    cards.push(cardHtml({
+      icon: '◷', title: 'Itens procrastinando', value: procrastinationCount,
+      sub: procrastinationCount ? 'Vale revisar essa lista.' : 'Nada pendurado. 🎉',
+      alert: procrastinationCount > 0,
+    }));
+
+    document.getElementById('dashboardCards').innerHTML = cards.join('');
+  }
+
+  function cardHtml(opts) {
+    const listHtml = (opts.list && opts.list.length)
+      ? `<div class="card-list">${opts.list.map(li => `<div class="card-list-item"><span class="dot" style="background:${li.dot}"></span>${escapeHtml(li.text)}</div>`).join('')}</div>`
+      : '';
+    return `
+      <div class="card ${opts.alert ? 'card-alert' : ''}">
+        <div class="card-head">
+          <span class="card-title">${opts.title}</span>
+          <span class="card-icon">${opts.icon}</span>
+        </div>
+        <div class="card-value">${opts.value}</div>
+        ${opts.sub ? `<div class="card-sub">${escapeHtml(opts.sub)}</div>` : ''}
+        ${listHtml}
+      </div>`;
+  }
+
+  /* ========================================================================
+     CALENDÁRIO — MÊS
+     ======================================================================== */
+
+  function renderMonth() {
+    const cursor = ui.monthCursor;
+    document.getElementById('monthLabel').textContent = `${MONTH_NAMES[cursor.getMonth()]} ${cursor.getFullYear()}`;
+
+    const firstOfMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+    const gridStart = startOfWeek(firstOfMonth);
+    const cells = [];
+    const todayIso = todayISO();
+
+    for (let i = 0; i < 42; i++) {
+      const d = addDays(gridStart, i);
+      const iso = toISO(d);
+      const otherMonth = d.getMonth() !== cursor.getMonth();
+      let events = getAppointmentsForDate(iso);
+      events = events.filter(a => matchesCategory(a.category) && matchesPriority(a.priority));
+      const isToday = iso === todayIso;
+      const pills = events.slice(0, 3).map(a =>
+        `<div class="event-pill" style="background:${CATEGORIES[a.category].color}" data-open-appt="${a.id}">${a.startTime} ${escapeHtml(a.title)}</div>`
+      ).join('');
+      const more = events.length > 3 ? `<div class="event-more">+${events.length - 3} mais</div>` : '';
+      cells.push(`
+        <div class="day-cell ${otherMonth ? 'other-month' : ''} ${isToday ? 'today' : ''}" data-day="${iso}">
+          <span class="day-num">${d.getDate()}</span>
+          <div class="day-events">${pills}${more}</div>
+        </div>`);
+    }
+    document.getElementById('monthGrid').innerHTML = cells.join('');
+  }
+
+  function openDayDetail(iso) {
+    const events = getAppointmentsForDate(iso);
+    const rows = events.map(a => appointmentRowHtml(a)).join('') || `<div class="empty-state"><div class="es-icon">◈</div>Nenhum compromisso neste dia.</div>`;
+    openModal(formatDateLong(iso), `
+      <div class="list-stack">${rows}</div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="addApptForDay">+ Novo compromisso</button>
+      </div>
+    `, (body) => {
+      bindAppointmentRowActions(body);
+      body.querySelector('#addApptForDay').addEventListener('click', () => openAppointmentModal(null, iso));
+    });
+  }
+
+  function appointmentRowHtml(a) {
+    const cat = CATEGORIES[a.category];
+    return `
+      <div class="row-card" data-appt-id="${a.id}">
+        <div class="row-body">
+          <div class="row-title">${a.startTime}–${a.endTime} · ${escapeHtml(a.title)}</div>
+          <div class="row-meta">
+            <span class="badge badge-cat" style="background:${cat.color}22;color:${cat.color}">${cat.icon} ${cat.label}</span>
+            <span class="badge badge-pri-${a.priority}">${PRIORITY_LABELS[a.priority]}</span>
+          </div>
+          ${a.description ? `<div class="row-detail">${escapeHtml(a.description)}</div>` : ''}
+        </div>
+        <div class="row-actions">
+          <button class="icon-btn" data-edit-appt="${a.id}" title="Editar">✎</button>
+          <button class="icon-btn" data-del-appt="${a.id}" title="Excluir">🗑</button>
+        </div>
+      </div>`;
+  }
+
+  function bindAppointmentRowActions(container) {
+    container.querySelectorAll('[data-edit-appt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const appt = state.appointments.find(a => a.id === btn.dataset.editAppt);
+        openAppointmentModal(appt);
+      });
+    });
+    container.querySelectorAll('[data-del-appt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openConfirmModal('Excluir este compromisso?', () => {
+          state.appointments = state.appointments.filter(a => a.id !== btn.dataset.delAppt);
+          saveState(); renderAll(); showToast('Compromisso excluído.');
+        });
+      });
+    });
+  }
+
+  /* ========================================================================
+     CALENDÁRIO — SEMANA
+     ======================================================================== */
+
+  function renderWeek() {
+    const start = ui.weekCursor;
+    const end = addDays(start, 6);
+    document.getElementById('weekLabel').textContent = `${formatDateBR(toISO(start))} – ${formatDateBR(toISO(end))}`;
+
+    const totalHours = WEEK_END_HOUR - WEEK_START_HOUR;
+    let html = `<div class="week-head-cell"></div>`;
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(start, i);
+      const iso = toISO(d);
+      days.push(iso);
+      const isToday = iso === todayISO();
+      html += `<div class="week-head-cell ${isToday ? 'today' : ''}"><div class="wd">${WEEKDAY_SHORT[i]}</div><div class="wn">${d.getDate()}</div></div>`;
+    }
+
+    // hour labels column + day columns built as rows for the grid via absolute layout
+    let bodyHtml = '';
+    // hour column
+    bodyHtml += `<div>${Array.from({ length: totalHours }, (_, h) => `<div class="week-hour-label">${String(WEEK_START_HOUR + h).padStart(2,'0')}:00</div>`).join('')}</div>`;
+
+    days.forEach(iso => {
+      let events = getAppointmentsForDate(iso);
+      events = events.filter(a => matchesCategory(a.category) && matchesPriority(a.priority));
+      const slots = Array.from({ length: totalHours }, (_, h) =>
+        `<div class="week-slot" data-day="${iso}" data-hour="${WEEK_START_HOUR + h}"></div>`
+      ).join('');
+      const eventEls = events.map(a => {
+        const [sh, sm] = a.startTime.split(':').map(Number);
+        const [eh, em] = a.endTime.split(':').map(Number);
+        const startMin = Math.max(0, (sh - WEEK_START_HOUR) * 60 + sm);
+        const endMin = Math.min(totalHours * 60, (eh - WEEK_START_HOUR) * 60 + em);
+        const top = (startMin / 60) * 56;
+        const height = Math.max(22, ((endMin - startMin) / 60) * 56);
+        return `<div class="week-event" style="top:${top}px;height:${height}px;background:${CATEGORIES[a.category].color}" data-open-appt="${a.id}">
+          <span class="we-title">${escapeHtml(a.title)}</span><span class="we-time">${a.startTime}–${a.endTime}</span>
+        </div>`;
+      }).join('');
+      bodyHtml += `<div class="week-day-col">${slots}${eventEls}</div>`;
+    });
+
+    document.getElementById('weekGrid').innerHTML = html + bodyHtml;
+  }
+
+  /* ========================================================================
+     COMPROMISSOS — MODAL DE CADASTRO
+     ======================================================================== */
+
+  function openAppointmentModal(existing, presetDate) {
+    const isEdit = !!existing;
+    const a = existing || { title: '', date: presetDate || todayISO(), startTime: '09:00', endTime: '10:00', category: 'outros', description: '', priority: 'media', reminder: { enabled: false, minutesBefore: 30 } };
+
+    openModal(isEdit ? 'Editar compromisso' : 'Novo compromisso', `
+      <div class="form-group">
+        <label>Título</label>
+        <input class="form-control" id="fTitle" value="${escapeHtml(a.title)}" placeholder="Ex: Reunião com equipe" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data</label>
+          <input class="form-control" type="date" id="fDate" value="${a.date}" />
+        </div>
+        <div class="form-group">
+          <label>Categoria</label>
+          <select class="form-control" id="fCategory">${categoryOptionsHtml(a.category)}</select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Horário inicial</label>
+          <input class="form-control" type="time" id="fStart" value="${a.startTime}" />
+        </div>
+        <div class="form-group">
+          <label>Horário final</label>
+          <input class="form-control" type="time" id="fEnd" value="${a.endTime}" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Prioridade</label>
+        <select class="form-control" id="fPriority">${priorityOptionsHtml(a.priority)}</select>
+      </div>
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea class="form-control" id="fDesc" placeholder="Detalhes adicionais...">${escapeHtml(a.description)}</textarea>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="fReminder" ${a.reminder && a.reminder.enabled ? 'checked' : ''} disabled /> Lembrete (em breve)</label>
+        <div class="field-hint">Estrutura pronta — a notificação será ativada em uma próxima versão.</div>
+      </div>
+      <div class="modal-footer">
+        ${isEdit ? `<button class="btn-danger-text" id="fDelete">Excluir</button>` : '<span></span>'}
+        <div style="display:flex;gap:10px;">
+          <button class="btn-ghost" id="fCancel">Cancelar</button>
+          <button class="btn-primary" id="fSave">Salvar</button>
+        </div>
+      </div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      if (isEdit) {
+        body.querySelector('#fDelete').addEventListener('click', () => {
+          openConfirmModal('Excluir este compromisso?', () => {
+            state.appointments = state.appointments.filter(x => x.id !== existing.id);
+            saveState(); renderAll(); showToast('Compromisso excluído.');
+          });
+        });
+      }
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const title = body.querySelector('#fTitle').value.trim();
+        if (!title) { showToast('Dê um título ao compromisso.', 'error'); return; }
+        const payload = {
+          title,
+          date: body.querySelector('#fDate').value || todayISO(),
+          startTime: body.querySelector('#fStart').value || '09:00',
+          endTime: body.querySelector('#fEnd').value || '10:00',
+          category: body.querySelector('#fCategory').value,
+          priority: body.querySelector('#fPriority').value,
+          description: body.querySelector('#fDesc').value.trim(),
+          reminder: { enabled: false, minutesBefore: 30 },
+        };
+        if (isEdit) {
+          Object.assign(existing, payload);
+          showToast('Compromisso atualizado.');
+        } else {
+          state.appointments.push(Object.assign({ id: uid() }, payload));
+          showToast('Compromisso adicionado.');
+        }
+        saveState(); closeModal(); renderAll();
+      });
+    });
+  }
+
+  /* ========================================================================
+     TREINOS
+     ======================================================================== */
+
+  function renderWorkouts() {
+    const stats = workoutStats();
+    document.getElementById('workoutStats').innerHTML = `
+      <div class="stat-box"><div class="stat-value">${stats.sessionsThisWeek}</div><div class="stat-label">Sessões esta semana</div></div>
+      <div class="stat-box"><div class="stat-value">${stats.streak}</div><div class="stat-label">Dias consecutivos</div></div>
+      <div class="stat-box"><div class="stat-value">${stats.pct}%</div><div class="stat-label">Semana concluída</div></div>
+    `;
+
+    let list = state.workouts;
+    if (ui.filters.status) {
+      list = list.filter(w => matchesStatus(isWorkoutDoneToday(w)));
+    }
+
+    if (!list.length) {
+      document.getElementById('workoutList').innerHTML = `<div class="empty-state"><div class="es-icon">◐</div>Nenhum treino cadastrado ainda.</div>`;
+      return;
+    }
+
+    document.getElementById('workoutList').innerHTML = list.map(w => {
+      const doneToday = isWorkoutDoneToday(w);
+      const exercisesHtml = (w.exercises || []).map(ex =>
+        `<div class="exercise-mini">${escapeHtml(ex.name)} — ${ex.sets}x${ex.reps} ${ex.load ? '· ' + escapeHtml(ex.load) : ''}${ex.notes ? ' · ' + escapeHtml(ex.notes) : ''}</div>`
+      ).join('');
+      return `
+        <div class="row-card ${doneToday ? 'done' : ''}" data-workout-id="${w.id}">
+          <div class="row-check ${doneToday ? 'checked' : ''}" data-toggle-workout="${w.id}"></div>
+          <div class="row-body">
+            <div class="row-title">${escapeHtml(w.name)}</div>
+            <div class="row-meta"><span class="badge badge-cat">${escapeHtml(w.muscleGroup || '')}</span></div>
+            ${exercisesHtml}
+            ${w.notes ? `<div class="row-detail">${escapeHtml(w.notes)}</div>` : ''}
+          </div>
+          <div class="row-actions">
+            <button class="icon-btn" data-edit-workout="${w.id}" title="Editar">✎</button>
+            <button class="icon-btn" data-del-workout="${w.id}" title="Excluir">🗑</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('workoutList').querySelectorAll('[data-toggle-workout]').forEach(el => {
+      el.addEventListener('click', () => {
+        const w = state.workouts.find(x => x.id === el.dataset.toggleWorkout);
+        toggleWorkoutToday(w);
+        el.classList.add('just-checked');
+      });
+    });
+    document.getElementById('workoutList').querySelectorAll('[data-edit-workout]').forEach(el => {
+      el.addEventListener('click', () => openWorkoutModal(state.workouts.find(w => w.id === el.dataset.editWorkout)));
+    });
+    document.getElementById('workoutList').querySelectorAll('[data-del-workout]').forEach(el => {
+      el.addEventListener('click', () => {
+        openConfirmModal('Excluir este treino?', () => {
+          state.workouts = state.workouts.filter(w => w.id !== el.dataset.delWorkout);
+          saveState(); renderAll(); showToast('Treino excluído.');
+        });
+      });
+    });
+  }
+
+  function toggleWorkoutToday(w) {
+    const iso = todayISO();
+    w.history = w.history || [];
+    const idx = w.history.indexOf(iso);
+    if (idx >= 0) w.history.splice(idx, 1); else w.history.push(iso);
+    saveState(); renderAll(); showToast(idx >= 0 ? 'Treino desmarcado.' : 'Treino concluído! 💪');
+  }
+
+  function openWorkoutModal(existing) {
+    const isEdit = !!existing;
+    const w = existing || { name: '', muscleGroup: '', exercises: [{ name: '', sets: 3, reps: 10, load: '', notes: '' }], notes: '' };
+    const exRowsHtml = (rows) => rows.map((ex, i) => `
+      <div class="exercise-row" data-ex-row="${i}">
+        <input class="form-control" placeholder="Exercício" data-ex-name value="${escapeHtml(ex.name)}" />
+        <input class="form-control" placeholder="Séries" data-ex-sets value="${ex.sets || ''}" />
+        <input class="form-control" placeholder="Reps" data-ex-reps value="${ex.reps || ''}" />
+        <input class="form-control" placeholder="Carga" data-ex-load value="${escapeHtml(ex.load || '')}" />
+        <button class="icon-btn" data-remove-ex title="Remover">✕</button>
+      </div>
+    `).join('');
+
+    openModal(isEdit ? 'Editar treino' : 'Novo treino', `
+      <div class="form-group"><label>Nome do treino</label><input class="form-control" id="fName" value="${escapeHtml(w.name)}" placeholder="Ex: Treino A — Peito e Tríceps" /></div>
+      <div class="form-group"><label>Grupo muscular</label><input class="form-control" id="fGroup" value="${escapeHtml(w.muscleGroup)}" placeholder="Ex: Peito / Tríceps" /></div>
+      <div class="form-group">
+        <label>Exercícios</label>
+        <div id="exerciseRows">${exRowsHtml(w.exercises)}</div>
+        <button class="btn-ghost btn-add-item" id="addExRow" type="button">+ Adicionar exercício</button>
+      </div>
+      <div class="form-group"><label>Observações</label><textarea class="form-control" id="fNotes">${escapeHtml(w.notes)}</textarea></div>
+      <div class="modal-footer">
+        ${isEdit ? `<button class="btn-danger-text" id="fDelete">Excluir</button>` : '<span></span>'}
+        <div style="display:flex;gap:10px;">
+          <button class="btn-ghost" id="fCancel">Cancelar</button>
+          <button class="btn-primary" id="fSave">Salvar</button>
+        </div>
+      </div>
+    `, (body) => {
+      let exercises = w.exercises.map(e => Object.assign({}, e));
+
+      function refreshRows() {
+        body.querySelector('#exerciseRows').innerHTML = exRowsHtml(exercises);
+        bindRowRemovers();
+      }
+      function bindRowRemovers() {
+        body.querySelectorAll('[data-remove-ex]').forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            if (exercises.length <= 1) { showToast('Mantenha ao menos um exercício.', 'error'); return; }
+            exercises.splice(i, 1);
+            refreshRows();
+          });
+        });
+      }
+      bindRowRemovers();
+
+      body.querySelector('#addExRow').addEventListener('click', () => {
+        exercises.push({ name: '', sets: 3, reps: 10, load: '', notes: '' });
+        refreshRows();
+      });
+
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      if (isEdit) {
+        body.querySelector('#fDelete').addEventListener('click', () => {
+          openConfirmModal('Excluir este treino?', () => {
+            state.workouts = state.workouts.filter(x => x.id !== existing.id);
+            saveState(); renderAll(); showToast('Treino excluído.');
+          });
+        });
+      }
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const name = body.querySelector('#fName').value.trim();
+        if (!name) { showToast('Dê um nome ao treino.', 'error'); return; }
+        const rows = Array.from(body.querySelectorAll('[data-ex-row]')).map(row => ({
+          name: row.querySelector('[data-ex-name]').value.trim(),
+          sets: Number(row.querySelector('[data-ex-sets]').value) || 0,
+          reps: Number(row.querySelector('[data-ex-reps]').value) || 0,
+          load: row.querySelector('[data-ex-load]').value.trim(),
+          notes: '',
+        })).filter(r => r.name);
+        const payload = {
+          name,
+          muscleGroup: body.querySelector('#fGroup').value.trim(),
+          exercises: rows.length ? rows : exercises,
+          notes: body.querySelector('#fNotes').value.trim(),
+        };
+        if (isEdit) { Object.assign(existing, payload); showToast('Treino atualizado.'); }
+        else { state.workouts.push(Object.assign({ id: uid(), history: [] }, payload)); showToast('Treino criado.'); }
+        saveState(); closeModal(); renderAll();
+      });
+    });
+  }
+
+  /* ========================================================================
+     CASA
+     ======================================================================== */
+
+  function renderHouse() {
+    let list = state.houseTasks;
+    if (ui.filters.status) {
+      list = list.filter(t => matchesStatus(houseTaskStatus(t).status === 'ok' && t.lastDone === todayISO()));
+    }
+    if (!list.length) {
+      document.getElementById('houseList').innerHTML = `<div class="empty-state"><div class="es-icon">⌂</div>Nenhuma tarefa cadastrada.</div>`;
+      return;
+    }
+    document.getElementById('houseList').innerHTML = list.map(t => {
+      const st = houseTaskStatus(t);
+      const doneToday = t.lastDone === todayISO();
+      const badgeClass = st.status === 'ok' ? 'badge-status-ok' : st.status === 'warn' ? 'badge-status-warn' : 'badge-status-late';
+      const badgeText = st.status === 'ok' ? 'Em dia' : st.status === 'warn' ? 'Vence em breve' : 'Atrasada';
+      return `
+        <div class="row-card ${doneToday ? 'done' : ''}">
+          <div class="row-check ${doneToday ? 'checked' : ''}" data-toggle-house="${t.id}"></div>
+          <div class="row-body">
+            <div class="row-title">${escapeHtml(t.name)}</div>
+            <div class="row-meta">
+              <span class="badge badge-cat">${HOUSE_FREQ_LABELS[t.frequency]}</span>
+              <span class="badge ${badgeClass}">${badgeText}</span>
+              <span>Última: ${t.lastDone ? formatDateBR(t.lastDone) : 'nunca'}</span>
+            </div>
+          </div>
+          <div class="row-actions">
+            <button class="icon-btn" data-edit-house="${t.id}" title="Editar">✎</button>
+            <button class="icon-btn" data-del-house="${t.id}" title="Excluir">🗑</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('houseList').querySelectorAll('[data-toggle-house]').forEach(el => {
+      el.addEventListener('click', () => {
+        const t = state.houseTasks.find(x => x.id === el.dataset.toggleHouse);
+        t.lastDone = t.lastDone === todayISO() ? null : todayISO();
+        saveState(); renderAll(); showToast('Tarefa da casa atualizada.');
+      });
+    });
+    document.getElementById('houseList').querySelectorAll('[data-edit-house]').forEach(el => {
+      el.addEventListener('click', () => openHouseTaskModal(state.houseTasks.find(t => t.id === el.dataset.editHouse)));
+    });
+    document.getElementById('houseList').querySelectorAll('[data-del-house]').forEach(el => {
+      el.addEventListener('click', () => {
+        openConfirmModal('Excluir esta tarefa?', () => {
+          state.houseTasks = state.houseTasks.filter(t => t.id !== el.dataset.delHouse);
+          saveState(); renderAll(); showToast('Tarefa excluída.');
+        });
+      });
+    });
+  }
+
+  function openHouseTaskModal(existing) {
+    const isEdit = !!existing;
+    const t = existing || { name: '', frequency: 'daily', notes: '' };
+    openModal(isEdit ? 'Editar tarefa da casa' : 'Nova tarefa da casa', `
+      <div class="form-group"><label>Nome</label><input class="form-control" id="fName" value="${escapeHtml(t.name)}" placeholder="Ex: Limpar cozinha" /></div>
+      <div class="form-group"><label>Frequência</label>
+        <select class="form-control" id="fFreq">
+          ${Object.keys(HOUSE_FREQ_LABELS).map(k => `<option value="${k}" ${k === t.frequency ? 'selected' : ''}>${HOUSE_FREQ_LABELS[k]}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label>Observações</label><textarea class="form-control" id="fNotes">${escapeHtml(t.notes || '')}</textarea></div>
+      <div class="modal-footer">
+        ${isEdit ? `<button class="btn-danger-text" id="fDelete">Excluir</button>` : '<span></span>'}
+        <div style="display:flex;gap:10px;"><button class="btn-ghost" id="fCancel">Cancelar</button><button class="btn-primary" id="fSave">Salvar</button></div>
+      </div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      if (isEdit) body.querySelector('#fDelete').addEventListener('click', () => {
+        openConfirmModal('Excluir esta tarefa?', () => {
+          state.houseTasks = state.houseTasks.filter(x => x.id !== existing.id);
+          saveState(); renderAll(); showToast('Tarefa excluída.');
+        });
+      });
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const name = body.querySelector('#fName').value.trim();
+        if (!name) { showToast('Dê um nome à tarefa.', 'error'); return; }
+        const payload = { name, frequency: body.querySelector('#fFreq').value, notes: body.querySelector('#fNotes').value.trim() };
+        if (isEdit) { Object.assign(existing, payload); showToast('Tarefa atualizada.'); }
+        else { state.houseTasks.push(Object.assign({ id: uid(), lastDone: null }, payload)); showToast('Tarefa criada.'); }
+        saveState(); closeModal(); renderAll();
+      });
+    });
+  }
+
+  /* ========================================================================
+     PLANTAS
+     ======================================================================== */
+
+  function renderPlants() {
+    let list = state.plants;
+    if (!list.length) {
+      document.getElementById('plantsGrid').innerHTML = `<div class="empty-state"><div class="es-icon">✦</div>Nenhuma planta cadastrada.</div>`;
+      return;
+    }
+    document.getElementById('plantsGrid').innerHTML = list.map(p => {
+      const st = plantStatus(p);
+      const badgeClass = st.status === 'ok' ? 'badge-status-ok' : st.status === 'warn' ? 'badge-status-warn' : 'badge-status-late';
+      const badgeText = st.status === 'ok' ? 'Em dia' : st.status === 'warn' ? 'Regar em breve' : 'Precisa de água!';
+      return `
+        <div class="plant-card">
+          <div class="plant-photo">🌿</div>
+          <div class="plant-name">${escapeHtml(p.name)}</div>
+          <div class="plant-loc">${escapeHtml(p.location || '')}</div>
+          <span class="badge ${badgeClass}">${badgeText}</span>
+          <div class="plant-info-row"><span>Próxima rega</span><span>${formatDateBR(st.nextWater)}</span></div>
+          <div class="plant-info-row"><span>Próxima adubação</span><span>${st.nextFertilize ? formatDateBR(st.nextFertilize) : '—'}</span></div>
+          <div class="row-actions" style="margin-top:12px;justify-content:flex-end;">
+            <button class="btn-ghost" data-water="${p.id}" style="padding:6px 12px;font-size:12.5px;">Reguei hoje</button>
+            <button class="icon-btn" data-edit-plant="${p.id}" title="Editar">✎</button>
+            <button class="icon-btn" data-del-plant="${p.id}" title="Excluir">🗑</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('plantsGrid').querySelectorAll('[data-water]').forEach(el => {
+      el.addEventListener('click', () => {
+        const p = state.plants.find(x => x.id === el.dataset.water);
+        p.lastWatered = todayISO();
+        saveState(); renderAll(); showToast('Planta regada! 🌿');
+      });
+    });
+    document.getElementById('plantsGrid').querySelectorAll('[data-edit-plant]').forEach(el => {
+      el.addEventListener('click', () => openPlantModal(state.plants.find(p => p.id === el.dataset.editPlant)));
+    });
+    document.getElementById('plantsGrid').querySelectorAll('[data-del-plant]').forEach(el => {
+      el.addEventListener('click', () => {
+        openConfirmModal('Excluir esta planta?', () => {
+          state.plants = state.plants.filter(p => p.id !== el.dataset.delPlant);
+          saveState(); renderAll(); showToast('Planta excluída.');
+        });
+      });
+    });
+  }
+
+  function openPlantModal(existing) {
+    const isEdit = !!existing;
+    const p = existing || { name: '', location: '', waterFreqDays: 7, fertilizeFreqDays: 30, notes: '' };
+    openModal(isEdit ? 'Editar planta' : 'Nova planta', `
+      <div class="form-group"><label>Nome</label><input class="form-control" id="fName" value="${escapeHtml(p.name)}" placeholder="Ex: Espada de São Jorge" /></div>
+      <div class="form-group"><label>Local</label><input class="form-control" id="fLoc" value="${escapeHtml(p.location)}" placeholder="Ex: Sala" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Regar a cada (dias)</label><input class="form-control" type="number" min="1" id="fWater" value="${p.waterFreqDays}" /></div>
+        <div class="form-group"><label>Adubar a cada (dias)</label><input class="form-control" type="number" min="1" id="fFert" value="${p.fertilizeFreqDays}" /></div>
+      </div>
+      <div class="form-group"><label>Observações</label><textarea class="form-control" id="fNotes">${escapeHtml(p.notes || '')}</textarea></div>
+      <div class="field-hint">Foto: estrutura preparada para uma futura versão.</div>
+      <div class="modal-footer">
+        ${isEdit ? `<button class="btn-danger-text" id="fDelete">Excluir</button>` : '<span></span>'}
+        <div style="display:flex;gap:10px;"><button class="btn-ghost" id="fCancel">Cancelar</button><button class="btn-primary" id="fSave">Salvar</button></div>
+      </div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      if (isEdit) body.querySelector('#fDelete').addEventListener('click', () => {
+        openConfirmModal('Excluir esta planta?', () => {
+          state.plants = state.plants.filter(x => x.id !== existing.id);
+          saveState(); renderAll(); showToast('Planta excluída.');
+        });
+      });
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const name = body.querySelector('#fName').value.trim();
+        if (!name) { showToast('Dê um nome à planta.', 'error'); return; }
+        const payload = {
+          name, location: body.querySelector('#fLoc').value.trim(),
+          waterFreqDays: Number(body.querySelector('#fWater').value) || 7,
+          fertilizeFreqDays: Number(body.querySelector('#fFert').value) || 30,
+          notes: body.querySelector('#fNotes').value.trim(),
+        };
+        if (isEdit) { Object.assign(existing, payload); showToast('Planta atualizada.'); }
+        else { state.plants.push(Object.assign({ id: uid(), photo: '', lastWatered: null, lastFertilized: null }, payload)); showToast('Planta cadastrada.'); }
+        saveState(); closeModal(); renderAll();
+      });
+    });
+  }
+
+  /* ========================================================================
+     CHECKLISTS
+     ======================================================================== */
+
+  function renderChecklists() {
+    renderChecklistColumn('daily', 'checklistDaily', 'pctDaily', 'barDaily');
+    renderChecklistColumn('weekly', 'checklistWeekly', 'pctWeekly', 'barWeekly');
+    renderChecklistColumn('monthly', 'checklistMonthly', 'pctMonthly', 'barMonthly');
+  }
+
+  function renderChecklistColumn(key, listElId, pctElId, barElId) {
+    const items = state.checklists[key];
+    const container = document.getElementById(listElId);
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-state" style="padding:24px;"><div class="es-icon">☑</div>Nenhum item ainda.</div>`;
+    } else {
+      container.innerHTML = items.map(it => `
+        <div class="checklist-item">
+          <div class="row-check ${it.done ? 'checked' : ''}" data-toggle-check="${key}:${it.id}"></div>
+          <div class="row-title">${escapeHtml(it.text)}</div>
+          <button class="icon-btn" data-del-check="${key}:${it.id}" style="margin-left:auto;width:26px;height:26px;font-size:13px;">✕</button>
+        </div>`).join('');
+    }
+    const done = items.filter(i => i.done).length;
+    const pct = items.length ? clampPct(Math.round((done / items.length) * 100)) : 0;
+    document.getElementById(pctElId).textContent = pct + '%';
+    document.getElementById(barElId).style.width = pct + '%';
+
+    container.querySelectorAll('[data-toggle-check]').forEach(el => {
+      el.addEventListener('click', () => {
+        const [k, id] = el.dataset.toggleCheck.split(':');
+        const item = state.checklists[k].find(i => i.id === id);
+        item.done = !item.done;
+        el.classList.add('just-checked');
+        saveState(); renderAll(); showToast(item.done ? 'Item concluído!' : 'Item reaberto.');
+      });
+    });
+    container.querySelectorAll('[data-del-check]').forEach(el => {
+      el.addEventListener('click', () => {
+        const [k, id] = el.dataset.delCheck.split(':');
+        state.checklists[k] = state.checklists[k].filter(i => i.id !== id);
+        saveState(); renderAll();
+      });
+    });
+  }
+
+  function openAddChecklistItemModal(listType) {
+    const labels = { daily: 'diário', weekly: 'semanal', monthly: 'mensal' };
+    openModal(`Novo item — checklist ${labels[listType]}`, `
+      <div class="form-group"><label>Descrição</label><input class="form-control" id="fText" placeholder="Ex: Beber água" /></div>
+      <div class="modal-footer"><button class="btn-ghost" id="fCancel">Cancelar</button><button class="btn-primary" id="fSave">Adicionar</button></div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      const submit = () => {
+        const text = body.querySelector('#fText').value.trim();
+        if (!text) { showToast('Escreva algo primeiro.', 'error'); return; }
+        state.checklists[listType].push({ id: uid(), text, done: false });
+        saveState(); closeModal(); renderAll(); showToast('Item adicionado.');
+      };
+      body.querySelector('#fSave').addEventListener('click', submit);
+      body.querySelector('#fText').addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      body.querySelector('#fText').focus();
+    });
+  }
+
+  /* ========================================================================
+     PRIORIDADES
+     ======================================================================== */
+
+  function renderPriorities() {
+    const scopes = { today: 'priorityToday', week: 'priorityWeek', month: 'priorityMonth' };
+    Object.keys(scopes).forEach(scope => {
+      let items = state.priorities.filter(p => p.scope === scope);
+      if (ui.filters.priority) items = items.filter(p => matchesPriority(p.importance));
+      if (ui.filters.status) items = items.filter(p => matchesStatus(p.status === 'done'));
+      items = items.sort((a, b) => PRIORITY_ORDER[a.importance] - PRIORITY_ORDER[b.importance]);
+      const el = document.getElementById(scopes[scope]);
+      if (!items.length) {
+        el.innerHTML = `<div class="empty-state" style="padding:24px;"><div class="es-icon">★</div>Nada por aqui.</div>`;
+        return;
+      }
+      el.innerHTML = items.map(p => `
+        <div class="row-card ${p.status === 'done' ? 'done' : ''}">
+          <div class="row-check ${p.status === 'done' ? 'checked' : ''}" data-toggle-pri="${p.id}"></div>
+          <div class="row-body">
+            <div class="row-title">${escapeHtml(p.title)}</div>
+            <div class="row-meta">
+              <span class="badge badge-pri-${p.importance}">${PRIORITY_LABELS[p.importance]}</span>
+              ${p.deadline ? `<span>Prazo: ${formatDateBR(p.deadline)}</span>` : ''}
+            </div>
+          </div>
+          <div class="row-actions">
+            <button class="icon-btn" data-edit-pri="${p.id}" title="Editar">✎</button>
+            <button class="icon-btn" data-del-pri="${p.id}" title="Excluir">🗑</button>
+          </div>
+        </div>`).join('');
+    });
+
+    document.querySelectorAll('[data-toggle-pri]').forEach(el => {
+      el.addEventListener('click', () => {
+        const p = state.priorities.find(x => x.id === el.dataset.togglePri);
+        p.status = p.status === 'done' ? 'pending' : 'done';
+        saveState(); renderAll(); showToast(p.status === 'done' ? 'Prioridade concluída!' : 'Reaberta.');
+      });
+    });
+    document.querySelectorAll('[data-edit-pri]').forEach(el => {
+      el.addEventListener('click', () => openPriorityModal(state.priorities.find(p => p.id === el.dataset.editPri)));
+    });
+    document.querySelectorAll('[data-del-pri]').forEach(el => {
+      el.addEventListener('click', () => {
+        openConfirmModal('Excluir esta prioridade?', () => {
+          state.priorities = state.priorities.filter(p => p.id !== el.dataset.delPri);
+          saveState(); renderAll(); showToast('Prioridade excluída.');
+        });
+      });
+    });
+  }
+
+  function openPriorityModal(existing, presetScope) {
+    const isEdit = !!existing;
+    const p = existing || { title: '', importance: 'media', scope: presetScope || 'today', deadline: todayISO(), status: 'pending' };
+    openModal(isEdit ? 'Editar prioridade' : 'Nova prioridade', `
+      <div class="form-group"><label>Título</label><input class="form-control" id="fTitle" value="${escapeHtml(p.title)}" placeholder="O que precisa ser feito?" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Importância</label><select class="form-control" id="fImp">${priorityOptionsHtml(p.importance)}</select></div>
+        <div class="form-group"><label>Quando</label>
+          <select class="form-control" id="fScope">
+            <option value="today" ${p.scope==='today'?'selected':''}>Hoje</option>
+            <option value="week" ${p.scope==='week'?'selected':''}>Semana</option>
+            <option value="month" ${p.scope==='month'?'selected':''}>Mês</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Prazo (opcional)</label><input class="form-control" type="date" id="fDeadline" value="${p.deadline || ''}" /></div>
+      <div class="modal-footer">
+        ${isEdit ? `<button class="btn-danger-text" id="fDelete">Excluir</button>` : '<span></span>'}
+        <div style="display:flex;gap:10px;"><button class="btn-ghost" id="fCancel">Cancelar</button><button class="btn-primary" id="fSave">Salvar</button></div>
+      </div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      if (isEdit) body.querySelector('#fDelete').addEventListener('click', () => {
+        openConfirmModal('Excluir esta prioridade?', () => {
+          state.priorities = state.priorities.filter(x => x.id !== existing.id);
+          saveState(); renderAll(); showToast('Prioridade excluída.');
+        });
+      });
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const title = body.querySelector('#fTitle').value.trim();
+        if (!title) { showToast('Dê um título.', 'error'); return; }
+        const payload = {
+          title, importance: body.querySelector('#fImp').value, scope: body.querySelector('#fScope').value,
+          deadline: body.querySelector('#fDeadline').value || null,
+        };
+        if (isEdit) { Object.assign(existing, payload); showToast('Prioridade atualizada.'); }
+        else { state.priorities.push(Object.assign({ id: uid(), status: 'pending', createdAt: todayISO() }, payload)); showToast('Prioridade criada.'); }
+        saveState(); closeModal(); renderAll();
+      });
+    });
+  }
+
+  /* ========================================================================
+     PROCRASTINAÇÃO
+     ======================================================================== */
+
+  function renderProcrastination() {
+    let list = state.procrastination;
+    if (ui.filters.category) list = list.filter(i => matchesCategory(i.category));
+    if (ui.filters.priority) list = list.filter(i => matchesPriority(i.priority));
+    if (!list.length) {
+      document.getElementById('procrastinationList').innerHTML = `<div class="empty-state"><div class="es-icon">◷</div>Nada por aqui — parabéns! 🎉</div>`;
+      return;
+    }
+    document.getElementById('procrastinationList').innerHTML = list.map(i => {
+      const days = daysBetween(i.createdAt, todayISO());
+      const cat = CATEGORIES[i.category] || CATEGORIES.outros;
+      return `
+        <div class="row-card">
+          <div class="row-body">
+            <div class="row-title">${escapeHtml(i.text)}</div>
+            <div class="row-meta">
+              <span class="badge badge-cat" style="background:${cat.color}22;color:${cat.color}">${cat.icon} ${cat.label}</span>
+              <span class="badge badge-pri-${i.priority}">${PRIORITY_LABELS[i.priority]}</span>
+              <span>Criado em ${formatDateBR(i.createdAt)} · ${days} dia(s) aguardando</span>
+            </div>
+          </div>
+          <div class="row-actions">
+            <button class="btn-ghost" data-convert-proc="${i.id}" style="padding:6px 12px;font-size:12.5px;">Transformar em tarefa</button>
+            <button class="icon-btn" data-del-proc="${i.id}" title="Excluir">🗑</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('procrastinationList').querySelectorAll('[data-convert-proc]').forEach(el => {
+      el.addEventListener('click', () => {
+        const item = state.procrastination.find(i => i.id === el.dataset.convertProc);
+        state.priorities.push({ id: uid(), title: item.text, importance: item.priority, scope: 'today', deadline: todayISO(), status: 'pending', createdAt: todayISO() });
+        state.procrastination = state.procrastination.filter(i => i.id !== item.id);
+        saveState(); renderAll(); showToast('Transformado em prioridade de hoje!');
+      });
+    });
+    document.getElementById('procrastinationList').querySelectorAll('[data-del-proc]').forEach(el => {
+      el.addEventListener('click', () => {
+        openConfirmModal('Excluir este item?', () => {
+          state.procrastination = state.procrastination.filter(i => i.id !== el.dataset.delProc);
+          saveState(); renderAll(); showToast('Item excluído.');
+        });
+      });
+    });
+  }
+
+  function openProcrastinationModal() {
+    openModal('Estou procrastinando...', `
+      <div class="form-group"><label>O que você lembrou mas não fez?</label><input class="form-control" id="fText" placeholder="Ex: Ligar para o dentista" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Categoria</label><select class="form-control" id="fCat">${categoryOptionsHtml('outros')}</select></div>
+        <div class="form-group"><label>Prioridade</label><select class="form-control" id="fPri">${priorityOptionsHtml('media')}</select></div>
+      </div>
+      <div class="modal-footer"><button class="btn-ghost" id="fCancel">Cancelar</button><button class="btn-primary" id="fSave">Adicionar</button></div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const text = body.querySelector('#fText').value.trim();
+        if (!text) { showToast('Escreva algo primeiro.', 'error'); return; }
+        state.procrastination.push({ id: uid(), text, category: body.querySelector('#fCat').value, priority: body.querySelector('#fPri').value, createdAt: todayISO() });
+        saveState(); closeModal(); renderAll(); showToast('Adicionado à lista.');
+      });
+    });
+  }
+
+  /* ========================================================================
+     MANUTENÇÃO
+     ======================================================================== */
+
+  function renderMaintenance() {
+    let list = state.maintenance;
+    if (ui.filters.status) {
+      list = list.filter(m => {
+        const st = maintenanceStatus(m).status;
+        return ui.filters.status === 'done' ? st === 'ok' : st !== 'ok';
+      });
+    }
+    if (!list.length) {
+      document.getElementById('maintenanceList').innerHTML = `<div class="empty-state"><div class="es-icon">⚙</div>Nenhuma manutenção cadastrada.</div>`;
+      return;
+    }
+    document.getElementById('maintenanceList').innerHTML = list.map(m => {
+      const st = maintenanceStatus(m);
+      const badgeClass = st.status === 'ok' ? 'badge-status-ok' : st.status === 'warn' ? 'badge-status-warn' : 'badge-status-late';
+      const badgeText = st.status === 'ok' ? 'Em dia' : st.status === 'warn' ? 'Vence em breve' : 'Atrasada';
+      return `
+        <div class="row-card">
+          <div class="row-body">
+            <div class="row-title">${escapeHtml(m.name)}</div>
+            <div class="row-meta">
+              <span class="badge badge-cat">A cada ${m.periodicityDays} dias</span>
+              <span class="badge ${badgeClass}">${badgeText}</span>
+              <span>Próxima: ${formatDateBR(st.nextDue)}</span>
+            </div>
+            ${m.notes ? `<div class="row-detail">${escapeHtml(m.notes)}</div>` : ''}
+          </div>
+          <div class="row-actions">
+            <button class="btn-ghost" data-done-maint="${m.id}" style="padding:6px 12px;font-size:12.5px;">Feito hoje</button>
+            <button class="icon-btn" data-edit-maint="${m.id}" title="Editar">✎</button>
+            <button class="icon-btn" data-del-maint="${m.id}" title="Excluir">🗑</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('maintenanceList').querySelectorAll('[data-done-maint]').forEach(el => {
+      el.addEventListener('click', () => {
+        const m = state.maintenance.find(x => x.id === el.dataset.doneMaint);
+        m.lastDone = todayISO();
+        saveState(); renderAll(); showToast('Manutenção registrada.');
+      });
+    });
+    document.getElementById('maintenanceList').querySelectorAll('[data-edit-maint]').forEach(el => {
+      el.addEventListener('click', () => openMaintenanceModal(state.maintenance.find(m => m.id === el.dataset.editMaint)));
+    });
+    document.getElementById('maintenanceList').querySelectorAll('[data-del-maint]').forEach(el => {
+      el.addEventListener('click', () => {
+        openConfirmModal('Excluir esta manutenção?', () => {
+          state.maintenance = state.maintenance.filter(m => m.id !== el.dataset.delMaint);
+          saveState(); renderAll(); showToast('Manutenção excluída.');
+        });
+      });
+    });
+  }
+
+  function openMaintenanceModal(existing) {
+    const isEdit = !!existing;
+    const m = existing || { name: '', periodicityDays: 90, notes: '' };
+    openModal(isEdit ? 'Editar manutenção' : 'Nova manutenção', `
+      <div class="form-group"><label>Nome</label><input class="form-control" id="fName" value="${escapeHtml(m.name)}" placeholder="Ex: Trocar filtro" /></div>
+      <div class="form-group"><label>Periodicidade (dias)</label><input class="form-control" type="number" min="1" id="fPeriod" value="${m.periodicityDays}" /></div>
+      <div class="form-group"><label>Observações</label><textarea class="form-control" id="fNotes">${escapeHtml(m.notes || '')}</textarea></div>
+      <div class="modal-footer">
+        ${isEdit ? `<button class="btn-danger-text" id="fDelete">Excluir</button>` : '<span></span>'}
+        <div style="display:flex;gap:10px;"><button class="btn-ghost" id="fCancel">Cancelar</button><button class="btn-primary" id="fSave">Salvar</button></div>
+      </div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      if (isEdit) body.querySelector('#fDelete').addEventListener('click', () => {
+        openConfirmModal('Excluir esta manutenção?', () => {
+          state.maintenance = state.maintenance.filter(x => x.id !== existing.id);
+          saveState(); renderAll(); showToast('Manutenção excluída.');
+        });
+      });
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const name = body.querySelector('#fName').value.trim();
+        if (!name) { showToast('Dê um nome.', 'error'); return; }
+        const payload = { name, periodicityDays: Number(body.querySelector('#fPeriod').value) || 30, notes: body.querySelector('#fNotes').value.trim() };
+        if (isEdit) { Object.assign(existing, payload); showToast('Manutenção atualizada.'); }
+        else { state.maintenance.push(Object.assign({ id: uid(), lastDone: null }, payload)); showToast('Manutenção criada.'); }
+        saveState(); closeModal(); renderAll();
+      });
+    });
+  }
+
+  /* ========================================================================
+     COMPRAS
+     ======================================================================== */
+
+  const SHOP_CATEGORIES = { mercado: 'Mercado', farmacia: 'Farmácia', casa: 'Casa', academia: 'Academia', outros: 'Outros' };
+
+  function renderShopping() {
+    let list = state.shopping;
+    if (ui.filters.category && SHOP_CATEGORIES[ui.filters.category]) list = list.filter(s => s.category === ui.filters.category);
+    if (ui.filters.status) list = list.filter(s => matchesStatus(s.done));
+
+    const pendingTotal = list.filter(s => !s.done).reduce((sum, s) => sum + (Number(s.estPrice) || 0), 0);
+    document.getElementById('shoppingTotal').textContent = `Total estimado (pendentes): R$ ${pendingTotal.toFixed(2)}`;
+
+    if (!list.length) {
+      document.getElementById('shoppingGrid').innerHTML = `<div class="empty-state"><div class="es-icon">▧</div>Lista vazia.</div>`;
+      return;
+    }
+
+    const byCategory = {};
+    list.forEach(s => { (byCategory[s.category] = byCategory[s.category] || []).push(s); });
+
+    let html = '';
+    Object.keys(SHOP_CATEGORIES).forEach(catKey => {
+      const items = byCategory[catKey];
+      if (!items || !items.length) return;
+      html += `<div class="shop-category-title">${SHOP_CATEGORIES[catKey]}</div>`;
+      items.forEach(s => {
+        html += `
+          <div class="shop-card ${s.done ? 'done' : ''}" style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="row-check ${s.done ? 'checked' : ''}" data-toggle-shop="${s.id}"></div>
+            <div style="flex:1;">
+              <div class="row-title">${escapeHtml(s.name)}</div>
+              <div class="row-meta">
+                <span>${escapeHtml(s.quantity || '')}</span>
+                ${s.estPrice ? `<span>R$ ${Number(s.estPrice).toFixed(2)}</span>` : ''}
+              </div>
+            </div>
+            <div class="row-actions">
+              <button class="icon-btn" data-edit-shop="${s.id}" title="Editar">✎</button>
+              <button class="icon-btn" data-del-shop="${s.id}" title="Excluir">🗑</button>
+            </div>
+          </div>`;
+      });
+    });
+
+    document.getElementById('shoppingGrid').innerHTML = html;
+
+    document.getElementById('shoppingGrid').querySelectorAll('[data-toggle-shop]').forEach(el => {
+      el.addEventListener('click', () => {
+        const s = state.shopping.find(x => x.id === el.dataset.toggleShop);
+        s.done = !s.done;
+        saveState(); renderAll();
+      });
+    });
+    document.getElementById('shoppingGrid').querySelectorAll('[data-edit-shop]').forEach(el => {
+      el.addEventListener('click', () => openShoppingModal(state.shopping.find(s => s.id === el.dataset.editShop)));
+    });
+    document.getElementById('shoppingGrid').querySelectorAll('[data-del-shop]').forEach(el => {
+      el.addEventListener('click', () => {
+        state.shopping = state.shopping.filter(s => s.id !== el.dataset.delShop);
+        saveState(); renderAll(); showToast('Item excluído.');
+      });
+    });
+  }
+
+  function openShoppingModal(existing) {
+    const isEdit = !!existing;
+    const s = existing || { name: '', quantity: '', category: 'mercado', estPrice: '', done: false };
+    openModal(isEdit ? 'Editar item' : 'Novo item de compra', `
+      <div class="form-group"><label>Nome</label><input class="form-control" id="fName" value="${escapeHtml(s.name)}" placeholder="Ex: Arroz" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Quantidade</label><input class="form-control" id="fQty" value="${escapeHtml(s.quantity || '')}" placeholder="Ex: 1 pacote" /></div>
+        <div class="form-group"><label>Categoria</label>
+          <select class="form-control" id="fCat">${Object.keys(SHOP_CATEGORIES).map(k => `<option value="${k}" ${k===s.category?'selected':''}>${SHOP_CATEGORIES[k]}</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="form-group"><label>Preço estimado (opcional)</label><input class="form-control" type="number" step="0.01" id="fPrice" value="${s.estPrice || ''}" /></div>
+      <div class="modal-footer">
+        ${isEdit ? `<button class="btn-danger-text" id="fDelete">Excluir</button>` : '<span></span>'}
+        <div style="display:flex;gap:10px;"><button class="btn-ghost" id="fCancel">Cancelar</button><button class="btn-primary" id="fSave">Salvar</button></div>
+      </div>
+    `, (body) => {
+      body.querySelector('#fCancel').addEventListener('click', closeModal);
+      if (isEdit) body.querySelector('#fDelete').addEventListener('click', () => {
+        state.shopping = state.shopping.filter(x => x.id !== existing.id);
+        saveState(); closeModal(); renderAll(); showToast('Item excluído.');
+      });
+      body.querySelector('#fSave').addEventListener('click', () => {
+        const name = body.querySelector('#fName').value.trim();
+        if (!name) { showToast('Dê um nome ao item.', 'error'); return; }
+        const payload = {
+          name, quantity: body.querySelector('#fQty').value.trim(), category: body.querySelector('#fCat').value,
+          estPrice: body.querySelector('#fPrice').value ? Number(body.querySelector('#fPrice').value) : null,
+        };
+        if (isEdit) { Object.assign(existing, payload); showToast('Item atualizado.'); }
+        else { state.shopping.push(Object.assign({ id: uid(), done: false }, payload)); showToast('Item adicionado.'); }
+        saveState(); closeModal(); renderAll();
+      });
+    });
+  }
+
+  /* ========================================================================
+     BUSCA GLOBAL
+     ======================================================================== */
+
+  function buildSearchIndex() {
+    const idx = [];
+    state.appointments.forEach(a => idx.push({ type: 'Compromisso', view: 'calendar-month', text: a.title, meta: `${formatDateBR(a.date)} às ${a.startTime}`, ref: a }));
+    state.shopping.forEach(s => idx.push({ type: 'Compra', view: 'shopping', text: s.name, meta: SHOP_CATEGORIES[s.category] || '', ref: s }));
+    state.plants.forEach(p => idx.push({ type: 'Planta', view: 'plants', text: p.name, meta: p.location || '', ref: p }));
+    state.workouts.forEach(w => idx.push({ type: 'Treino', view: 'workouts', text: w.name, meta: w.muscleGroup || '', ref: w }));
+    ['daily', 'weekly', 'monthly'].forEach(k => {
+      state.checklists[k].forEach(i => idx.push({ type: 'Checklist', view: 'checklist', text: i.text, meta: k, ref: i }));
+    });
+    state.priorities.forEach(p => idx.push({ type: 'Prioridade', view: 'priorities', text: p.title, meta: PRIORITY_LABELS[p.importance], ref: p }));
+    state.maintenance.forEach(m => idx.push({ type: 'Manutenção', view: 'maintenance', text: m.name, meta: '', ref: m }));
+    state.houseTasks.forEach(t => idx.push({ type: 'Casa', view: 'house', text: t.name, meta: HOUSE_FREQ_LABELS[t.frequency], ref: t }));
+    state.procrastination.forEach(i => idx.push({ type: 'Procrastinando', view: 'procrastination', text: i.text, meta: '', ref: i }));
+    return idx;
+  }
+
+  function runSearch(term) {
+    const t = term.trim().toLowerCase();
+    const resultsEl = document.getElementById('searchResults');
+    if (!t) { resultsEl.classList.add('hidden'); resultsEl.innerHTML = ''; return; }
+    const idx = buildSearchIndex();
+    const results = idx.filter(item => item.text.toLowerCase().includes(t)).slice(0, 30);
+    if (!results.length) {
+      resultsEl.innerHTML = `<div class="search-empty">Nenhum resultado para "${escapeHtml(term)}"</div>`;
+    } else {
+      resultsEl.innerHTML = results.map((r, i) => `
+        <div class="search-result-item" data-search-idx="${i}">
+          <span class="search-result-tag">${r.type}</span>
+          <div class="search-result-text">
+            <div class="search-result-title">${escapeHtml(r.text)}</div>
+            ${r.meta ? `<div class="search-result-meta">${escapeHtml(r.meta)}</div>` : ''}
+          </div>
+        </div>`).join('');
+      resultsEl.querySelectorAll('[data-search-idx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const result = results[Number(el.dataset.searchIdx)];
+          switchView(result.view);
+          resultsEl.classList.add('hidden');
+          document.getElementById('globalSearch').value = '';
+        });
+      });
+    }
+    resultsEl.classList.remove('hidden');
+  }
+
+  /* ========================================================================
+     FILTROS (UI)
+     ======================================================================== */
+
+  function populateFilterCategoryOptions() {
+    const sel = document.getElementById('filterCategory');
+    sel.innerHTML = `<option value="">Categoria</option>` + Object.keys(CATEGORIES).map(k => `<option value="${k}">${CATEGORIES[k].icon} ${CATEGORIES[k].label}</option>`).join('');
+  }
+
+  function setupFilterBar() {
+    document.querySelectorAll('.chip[data-filter]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const f = chip.dataset.filter;
+        if (['today', 'week', 'month'].includes(f)) {
+          ui.filters.range = ui.filters.range === f ? '' : f;
+        } else if (['pending', 'done'].includes(f)) {
+          ui.filters.status = ui.filters.status === f ? '' : f;
+        }
+        syncFilterChipsUI();
+        renderAll();
+      });
+    });
+    document.getElementById('filterCategory').addEventListener('change', (e) => { ui.filters.category = e.target.value; renderAll(); });
+    document.getElementById('filterPriority').addEventListener('change', (e) => { ui.filters.priority = e.target.value; renderAll(); });
+    document.getElementById('btnClearFilters').addEventListener('click', () => {
+      ui.filters = { range: '', category: '', priority: '', status: '' };
+      document.getElementById('filterCategory').value = '';
+      document.getElementById('filterPriority').value = '';
+      syncFilterChipsUI();
+      renderAll();
+    });
+  }
+
+  function syncFilterChipsUI() {
+    document.querySelectorAll('.chip[data-filter]').forEach(chip => {
+      const f = chip.dataset.filter;
+      const active = f === ui.filters.range || f === ui.filters.status;
+      chip.classList.toggle('active', active);
+    });
+  }
+
+  /* ========================================================================
+     EVENTOS GLOBAIS / INICIALIZAÇÃO
+     ======================================================================== */
+
+  function setupNav() {
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+    document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+  }
+
+  function setupTopbar() {
+    const input = document.getElementById('globalSearch');
+    input.addEventListener('input', () => runSearch(input.value));
+    input.addEventListener('focus', () => { if (input.value.trim()) runSearch(input.value); });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-wrap')) document.getElementById('searchResults').classList.add('hidden');
+    });
+    document.getElementById('topbarDate').textContent = formatDateLong(todayISO()) + `, ${new Date().getFullYear()}`;
+  }
+
+  function setupModal() {
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target.id === 'modalOverlay') closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  function setupCalendarMonth() {
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      ui.monthCursor = new Date(ui.monthCursor.getFullYear(), ui.monthCursor.getMonth() - 1, 1);
+      renderMonth();
+    });
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      ui.monthCursor = new Date(ui.monthCursor.getFullYear(), ui.monthCursor.getMonth() + 1, 1);
+      renderMonth();
+    });
+    document.getElementById('btnTodayMonth').addEventListener('click', () => { ui.monthCursor = todayDate(); renderMonth(); });
+    document.getElementById('btnNewAppointmentMonth').addEventListener('click', () => openAppointmentModal(null));
+    document.getElementById('monthGrid').addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-open-appt]');
+      if (pill) { openAppointmentModalById(pill.dataset.openAppt); return; }
+      const cell = e.target.closest('[data-day]');
+      if (cell) openDayDetail(cell.dataset.day);
+    });
+  }
+
+  function openAppointmentModalById(id) {
+    const appt = state.appointments.find(a => a.id === id);
+    if (appt) openAppointmentModal(appt);
+  }
+
+  function setupCalendarWeek() {
+    document.getElementById('prevWeek').addEventListener('click', () => { ui.weekCursor = addDays(ui.weekCursor, -7); renderWeek(); });
+    document.getElementById('nextWeek').addEventListener('click', () => { ui.weekCursor = addDays(ui.weekCursor, 7); renderWeek(); });
+    document.getElementById('btnTodayWeek').addEventListener('click', () => { ui.weekCursor = startOfWeek(todayDate()); renderWeek(); });
+    document.getElementById('btnNewAppointmentWeek').addEventListener('click', () => openAppointmentModal(null));
+    document.getElementById('weekGrid').addEventListener('click', (e) => {
+      const ev = e.target.closest('[data-open-appt]');
+      if (ev) { openAppointmentModalById(ev.dataset.openAppt); return; }
+      const slot = e.target.closest('.week-slot');
+      if (slot) {
+        const hour = String(slot.dataset.hour).padStart(2, '0');
+        openAppointmentModal(null, slot.dataset.day);
+        setTimeout(() => {
+          const startEl = document.getElementById('fStart');
+          if (startEl) startEl.value = `${hour}:00`;
+        }, 0);
+      }
+    });
+  }
+
+  function setupButtons() {
+    document.getElementById('btnNewWorkout').addEventListener('click', () => openWorkoutModal(null));
+    document.getElementById('btnNewHouseTask').addEventListener('click', () => openHouseTaskModal(null));
+    document.getElementById('btnNewPlant').addEventListener('click', () => openPlantModal(null));
+    document.getElementById('btnNewPriority').addEventListener('click', () => openPriorityModal(null));
+    document.getElementById('btnNewProcrastination').addEventListener('click', () => openProcrastinationModal());
+    document.getElementById('btnNewMaintenance').addEventListener('click', () => openMaintenanceModal(null));
+    document.getElementById('btnNewShopping').addEventListener('click', () => openShoppingModal(null));
+    document.getElementById('btnClearDoneShopping').addEventListener('click', () => {
+      const before = state.shopping.length;
+      state.shopping = state.shopping.filter(s => !s.done);
+      saveState(); renderAll();
+      showToast(before === state.shopping.length ? 'Nenhum item concluído para limpar.' : 'Itens concluídos removidos.');
+    });
+    document.querySelectorAll('.btn-add-item[data-checklist]').forEach(btn => {
+      btn.addEventListener('click', () => openAddChecklistItemModal(btn.dataset.checklist));
+    });
+  }
+
+  function init() {
+    state = loadState();
+    applyChecklistAutoReset();
+    populateFilterCategoryOptions();
+    setupNav();
+    setupTopbar();
+    setupModal();
+    setupFilterBar();
+    setupCalendarMonth();
+    setupCalendarWeek();
+    setupButtons();
+    setupSync();
+    switchView('dashboard');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>
